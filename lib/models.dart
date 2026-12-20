@@ -1,0 +1,133 @@
+class Driver {
+  final int id;
+  final String name;
+  final String phone;
+  Driver({required this.id, required this.name, required this.phone});
+  factory Driver.fromJson(Map<String, dynamic> j) =>
+      Driver(id: (j['id'] as num).toInt(), name: '${j['name']}', phone: '${j['phone']}');
+}
+
+class Collect {
+  final double amount;
+  final String currency;
+  Collect(this.amount, this.currency);
+}
+
+class CashNote {
+  final double amount;
+  final bool settled;
+  CashNote(this.amount, this.settled);
+}
+
+class Trip {
+  final Map<String, dynamic> raw; // نسخة JSON الأصلية: للتخزين المحلي والتعديل المتفائل دون اتصال
+  final int id;
+  final String ref, status, statusLabel;
+  final String from, to, fromArea, toArea, fromAddress, toAddress;
+  final DateTime pickupAt;
+  final String passenger, phone, notes, vehicle;
+  final int pax, bags;
+  final Collect? collect;
+  final CashNote? cash;
+  final bool shared, canStart, canComplete, canCash, sharingLocation;
+  final bool acked, boarded, ontheway, arrived;
+
+  Trip._(this.raw, {
+    required this.id, required this.ref, required this.status, required this.statusLabel,
+    required this.from, required this.to, required this.fromArea, required this.toArea,
+    required this.fromAddress, required this.toAddress, required this.pickupAt,
+    required this.passenger, required this.phone, required this.notes, required this.vehicle,
+    required this.pax, required this.bags, required this.collect, required this.cash,
+    required this.shared, required this.canStart, required this.canComplete, required this.canCash,
+    required this.sharingLocation, required this.acked, required this.boarded, required this.ontheway, required this.arrived,
+  });
+
+  static String _s(dynamic v) => v == null ? '' : '$v';
+
+  factory Trip.fromJson(Map<String, dynamic> j) {
+    final c = j['collect'];
+    final k = j['cash'];
+    return Trip._(
+      j,
+      id: (j['id'] as num).toInt(),
+      ref: _s(j['ref']), status: _s(j['status']), statusLabel: _s(j['status_label']),
+      from: _s(j['from']), to: _s(j['to']), fromArea: _s(j['from_area']), toArea: _s(j['to_area']),
+      fromAddress: _s(j['from_address']), toAddress: _s(j['to_address']),
+      pickupAt: DateTime.tryParse(_s(j['pickup_at']))?.toLocal() ?? DateTime.now(),
+      passenger: _s(j['passenger']), phone: _s(j['phone']), notes: _s(j['notes']), vehicle: _s(j['vehicle']),
+      pax: (j['pax'] as num?)?.toInt() ?? 1, bags: (j['bags'] as num?)?.toInt() ?? 0,
+      collect: c is Map ? Collect((c['amount'] as num).toDouble(), _s(c['currency'])) : null,
+      cash: k is Map ? CashNote((k['amount'] as num).toDouble(), k['settled'] == true) : null,
+      shared: j['shared'] == true, canStart: j['can_start'] == true, canComplete: j['can_complete'] == true,
+      canCash: j['can_cash'] == true, sharingLocation: j['sharing_location'] == true,
+      acked: j['acked'] == true, boarded: j['boarded'] == true, ontheway: j['ontheway'] == true, arrived: j['arrived'] == true,
+    );
+  }
+
+  /// تعديل محلي متفائل (دون اتصال). يُستبدل بالنسخة الحقيقية عند أول مزامنة.
+  Trip patched(Map<String, dynamic> patch) => Trip.fromJson({...raw, ...patch});
+
+  String get fromLine => [from, if (fromArea.isNotEmpty) fromArea].join(' — ');
+  String get toLine => [to, if (toArea.isNotEmpty) toArea].join(' — ');
+}
+
+class TripsResult {
+  final List<Trip> active;
+  final List<Trip> done;
+  final bool cached;
+  TripsResult(this.active, this.done, {this.cached = false});
+}
+
+class Amount {
+  final String currency;
+  final double total;
+  final double? earn;
+  Amount(this.currency, this.total, this.earn);
+}
+
+class PeriodStat {
+  final int trips;
+  final List<Amount> amounts;
+  PeriodStat(this.trips, this.amounts);
+}
+
+class RatingNote {
+  final int stars;
+  final String comment;
+  RatingNote(this.stars, this.comment);
+}
+
+class Stats {
+  final double payPct;
+  final Map<String, PeriodStat> periods;
+  final List<Amount> cashPending;
+  final int ratingCount;
+  final double? ratingAvg;
+  final List<RatingNote> recent;
+  Stats(this.payPct, this.periods, this.cashPending, this.ratingCount, this.ratingAvg, this.recent);
+
+  factory Stats.fromJson(Map<String, dynamic> j) {
+    List<Amount> amounts(dynamic l) => (l as List)
+        .map((e) => Amount('${e['currency']}', (e['total'] as num? ?? e['amount'] as num).toDouble(), (e['earn'] as num?)?.toDouble()))
+        .toList();
+    final per = <String, PeriodStat>{};
+    (j['periods'] as Map<String, dynamic>).forEach((k, v) {
+      per[k] = PeriodStat((v['trips'] as num).toInt(), amounts(v['amounts']));
+    });
+    final r = j['rating'] as Map<String, dynamic>;
+    return Stats(
+      (j['pay_pct'] as num).toDouble(),
+      per,
+      amounts(j['cash_pending']),
+      (r['count'] as num).toInt(),
+      (r['avg'] as num?)?.toDouble(),
+      (r['recent'] as List).map((e) => RatingNote((e['stars'] as num).toInt(), '${e['comment']}')).toList(),
+    );
+  }
+}
+
+class BoardResult {
+  final bool already;
+  final Trip trip;
+  BoardResult(this.already, this.trip);
+}

@@ -1,0 +1,7 @@
+build/
+.dart_tool/
+.idea/
+*.iml
+android/local.properties
+android/key.properties
+*.jks

@@ -1,0 +1,54 @@
+# يبني ملف APK للتجربة تلقائياً مع كل تعديل، أو يدوياً: Actions ← بناء APK تطبيق الكابتن ← Run workflow.
+# الناتج: يُرفق كـ Artifact، ويُنشر في Releases للتنزيل من الهاتف مباشرة.
+# الـAPK موقّع بمفتاح التجربة (debug) للتجربة فقط، وليس للنشر على Google Play.
+name: بناء APK تطبيق الكابتن
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: تجهيز مشروع أندرويد
+        run: bash setup.sh
+
+      - name: فحص الشيفرة
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: بناء APK
+        run: flutter build apk --debug --build-number=${{ github.run_number }}
+
+      - name: تسمية الملف
+        run: cp build/app/outputs/flutter-apk/app-debug.apk abraj-driver-trial-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abraj-driver-apk
+          path: abraj-driver-trial-*.apk
+
+      - name: نشر في Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: driver-trial-${{ github.run_number }}
+          name: تطبيق الكابتن — نسخة تجريبية ${{ github.run_number }}
+          prerelease: true
+          files: abraj-driver-trial-*.apk
+          body: نسخة تجريبية موقّعة بمفتاح debug. للتجربة فقط. الخادم الافتراضي https://abrajtiba.travora-me.com
