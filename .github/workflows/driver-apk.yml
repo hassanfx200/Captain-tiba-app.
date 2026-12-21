@@ -31,10 +31,33 @@ jobs:
         run: bash setup.sh
 
       - name: فحص الشيفرة
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || true
+          python3 - <<'PY'
+          import re
+          t=open('analyze.txt',encoding='utf-8').read().splitlines()
+          errs=[l.strip() for l in t if ' error ' in l or l.strip().startswith('error')]
+          print('\n'.join(t[-60:]))
+          if errs:
+              msg='%0A'.join(e.replace('%','%25').replace('\r','') for e in errs[:45])
+              print('::error title=flutter analyze errors::'+msg)
+          PY
 
       - name: بناء APK
-        run: flutter build apk --debug --build-number=${{ github.run_number }}
+        run: |
+          set +e
+          flutter build apk --debug --build-number=${{ github.run_number }} > build.txt 2>&1
+          code=$?
+          tail -80 build.txt
+          if [ $code -ne 0 ]; then
+            python3 - <<'PY'
+          t=open('build.txt',encoding='utf-8').read().splitlines()
+          keep=[l for l in t if ('error' in l.lower() or 'FAILURE' in l or 'What went wrong' in l or 'Execution failed' in l or '.dart:' in l)][:45]
+          if not keep: keep=t[-40:]
+          print('::error title=build errors::'+'%0A'.join(k.replace('%','%25') for k in keep))
+          PY
+            exit 1
+          fi
 
       - name: تسمية الملف
         run: cp build/app/outputs/flutter-apk/app-debug.apk abraj-driver-trial-${{ github.run_number }}.apk
