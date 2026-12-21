@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "vehicles": [
+  {
+   "id": 19,
+   "plate": "نجف 41820",
+   "model": "GMC يوكن 2021",
+   "color": "أسود",
+   "seats": 7,
+   "class": "suv",
+   "active": true,
+   "license_expiry": "2027-07-09",
+   "insurance_expiry": "2027-01-15",
+   "inspection_expiry": "2027-05-10"
+  },
+  {
+   "id": 20,
+   "plate": "نجف 41821",
+   "model": "هيونداي H1 2020",
+   "color": "أبيض",
+   "seats": 11,
+   "class": "van",
+   "active": true,
+   "license_expiry": "2027-04-20",
+   "insurance_expiry": "2027-10-17",
+   "inspection_expiry": "2027-01-08"
+  }
+ ],
+ "drivers": [
+  {
+   "id": 82,
+   "name": "حيدر الخفاجي (تجريبي)",
+   "phone": "7702340002",
+   "vehicle_id": 20,
+   "plate": "نجف 41821",
+   "model": "هيونداي H1 2020"
+  },
+  {
+   "id": 81,
+   "name": "كرار الموسوي (تجريبي)",
+   "phone": "7702340001",
+   "vehicle_id": 19,
+   "plate": "نجف 41820",
+   "model": "GMC يوكن 2021"
+  }
+ ]
+}

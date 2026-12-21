@@ -1,0 +1,2088 @@
+{
+ "ok": true,
+ "requests": [
+  {
+   "id": 879,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-25T09:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "pending",
+   "note": "طلب تجريبي بانتظار ردّك",
+   "driver": null,
+   "vehicle": null,
+   "can_respond": true,
+   "can_assign": false
+  }
+ ],
+ "upcoming": [
+  {
+   "id": 552,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-21T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 524,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-22T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 553,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-22T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 1,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 525,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-23T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 596,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-23T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 554,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-23T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 526,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-24T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 555,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-24T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 527,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-25T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 597,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-25T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 556,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-25T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 2,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 528,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-26T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 557,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-26T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 529,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-27T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 558,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-27T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 530,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-28T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 2,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 598,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-28T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 559,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-28T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 531,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-29T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 560,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-29T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 532,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-30T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 599,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-30T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 561,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-30T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 533,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-31T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 562,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-31T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 534,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2027-01-01T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 600,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2027-01-01T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 563,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2027-01-01T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 535,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2027-01-02T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 564,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2027-01-02T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 536,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2027-01-03T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 565,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2027-01-03T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 537,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2027-01-04T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 601,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2027-01-04T08:30:00+03:00",
+   "seats_total": 10,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": true
+  },
+  {
+   "id": 566,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2027-01-04T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 0,
+   "status": "open",
+   "provider_status": "accepted",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": true
+  }
+ ],
+ "past": [
+  {
+   "id": 824,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-20T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 820,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-19T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 821,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-19T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 819,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-19T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 816,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-18T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 815,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-18T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 812,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-17T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 813,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-17T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 2,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 811,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-17T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 809,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-16T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 808,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-16T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 804,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-15T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 805,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-15T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 803,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-15T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 800,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-14T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 799,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-14T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 796,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-13T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 797,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-13T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 795,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-13T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 793,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-12T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 792,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-12T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 788,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-11T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 789,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-11T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 787,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-11T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 2,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 784,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-10T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 783,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-10T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 780,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-09T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 781,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-09T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 779,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-09T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 777,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-08T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 776,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-08T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 772,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-07T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 773,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-07T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 771,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-07T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 768,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-06T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 767,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-06T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 764,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-05T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 765,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-05T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 763,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-05T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 761,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-04T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 2,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 760,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-04T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 756,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-03T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 757,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-03T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 755,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-03T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 752,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-02T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 4,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 751,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-02T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 748,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-12-01T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 749,
+   "from": "بغداد",
+   "to": "كربلاء",
+   "depart_at": "2026-12-01T08:30:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 3,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 82,
+    "name": "حيدر الخفاجي (تجريبي)",
+    "phone": "7702340002"
+   },
+   "vehicle": {
+    "id": 20,
+    "plate": "نجف 41821",
+    "model": "هيونداي H1 2020",
+    "color": "أبيض"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 747,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-12-01T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 745,
+   "from": "النجف",
+   "to": "بغداد",
+   "depart_at": "2026-11-30T15:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 5,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  },
+  {
+   "id": 744,
+   "from": "بغداد",
+   "to": "النجف",
+   "depart_at": "2026-11-30T07:00:00+03:00",
+   "seats_total": 6,
+   "seats_sold": 6,
+   "status": "open",
+   "provider_status": "none",
+   "note": "",
+   "driver": {
+    "id": 81,
+    "name": "كرار الموسوي (تجريبي)",
+    "phone": "7702340001"
+   },
+   "vehicle": {
+    "id": 19,
+    "plate": "نجف 41820",
+    "model": "GMC يوكن 2021",
+    "color": "أسود"
+   },
+   "can_respond": false,
+   "can_assign": false
+  }
+ ]
+}

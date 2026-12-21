@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "trip": {
+  "id": 524,
+  "from": "بغداد",
+  "to": "النجف",
+  "depart_at": "2026-12-22T07:00:00+03:00",
+  "seats_total": 6,
+  "seats_sold": 5,
+  "status": "open",
+  "provider_status": "accepted",
+  "note": "",
+  "driver": {
+   "id": 81,
+   "name": "كرار الموسوي (تجريبي)",
+   "phone": "7702340001"
+  },
+  "vehicle": {
+   "id": 19,
+   "plate": "نجف 41820",
+   "model": "GMC يوكن 2021",
+   "color": "أسود"
+  },
+  "can_respond": false,
+  "can_assign": true,
+  "passengers": [
+   {
+    "name": "فاطمة الربيعي",
+    "phone": "07822920893",
+    "pax": 2,
+    "bags": 2,
+    "status": "assigned"
+   },
+   {
+    "name": "حسين الساعدي",
+    "phone": "07826409385",
+    "pax": 1,
+    "bags": 2,
+    "status": "pending"
+   },
+   {
+    "name": "حسين الساعدي",
+    "phone": "07826725558",
+    "pax": 2,
+    "bags": 0,
+    "status": "assigned"
+   }
+  ],
+  "cost": {
+   "amount": 120000,
+   "currency": "IQD",
+   "estimate": true
+  }
+ }
+}

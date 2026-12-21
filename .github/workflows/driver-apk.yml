@@ -43,6 +43,22 @@ jobs:
               print('::error title=flutter analyze errors::'+msg)
           PY
 
+      - name: اختبارات المزوّد (ردود حقيقية من الخادم)
+        run: |
+          set +e
+          flutter test test/provider_api_test.dart > tests.txt 2>&1
+          code=$?
+          tail -60 tests.txt
+          if [ $code -ne 0 ]; then
+            python3 - <<'PY'
+          t=open('tests.txt',encoding='utf-8').read().splitlines()
+          keep=[l for l in t if 'Expected' in l or 'Actual' in l or '[E]' in l or 'Error' in l or '.dart:' in l][:40]
+          if not keep: keep=t[-30:]
+          print('::error title=flutter test failures::'+'%0A'.join(k.replace('%','%25') for k in keep))
+          PY
+            exit 1
+          fi
+
       - name: بناء APK
         run: |
           set +e

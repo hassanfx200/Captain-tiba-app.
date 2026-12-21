@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+ "role": "provider",
+ "provider": {
+  "id": 9,
+  "carrier_id": 43,
+  "name": "شركة الفرات الأوسط للنقل (تجريبي)",
+  "phone": "7750006000",
+  "carrier": "شركة الفرات الأوسط للنقل (تجريبي)"
+ }
+}

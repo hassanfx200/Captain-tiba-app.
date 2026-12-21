@@ -179,7 +179,9 @@ class PStatement {
 class ProviderApi {
   String baseUrl;
   String? token;
-  ProviderApi(this.baseUrl, [this.token]);
+  final http.Client _http;
+  /// [client] للاختبار فقط (MockClient)؛ في التطبيق يُستعمل العميل الافتراضي.
+  ProviderApi(this.baseUrl, [this.token, http.Client? client]) : _http = client ?? http.Client();
 
   Uri _u(String p, [Map<String, String>? q]) =>
       Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}/api/provider$p').replace(queryParameters: q);
@@ -194,8 +196,8 @@ class ProviderApi {
     try {
       final u = _u(path, query);
       final f = method == 'GET'
-          ? http.get(u, headers: headers)
-          : http.post(u, headers: headers, body: jsonEncode(body ?? {}));
+          ? _http.get(u, headers: headers)
+          : _http.post(u, headers: headers, body: jsonEncode(body ?? {}));
       r = await f.timeout(AppConfig.timeout);
     } on TimeoutException {
       throw ApiError('انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مرة أخرى.', network: true);
@@ -264,8 +266,11 @@ class ProviderApi {
     return PFleet(v, d);
   }
 
-  Future<PStatement> statement({String? from, String? to}) async {
-    final j = await _call('GET', '/statement', query: {if (from != null) 'from': from, if (to != null) 'to': to});
+  Future<PStatement> statement({String? from, String? to}) async =>
+      parseStatement(await _call('GET', '/statement', query: {if (from != null) 'from': from, if (to != null) 'to': to}));
+
+  /// currencies كائن مفاتيحه العملات، أو قائمة فارغة [] عند عدم وجود حركات (هكذا يشفّرها PHP).
+  static PStatement parseStatement(Map<String, dynamic> j) {
     final cur = <PCurrencyStatement>[];
     final c = j['currencies'];
     if (c is Map) {
