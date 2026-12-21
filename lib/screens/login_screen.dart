@@ -15,6 +15,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _phone = TextEditingController();
   final _pass = TextEditingController();
   bool _busy = false, _hide = true;
+  bool _provider = false; // false: سائق، true: مزوّد/صاحب مركبة
   String? _error;
 
   Future<void> _go() async {
@@ -27,7 +28,11 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
     try {
-      await widget.session.login(_phone.text.trim(), _pass.text);
+      if (_provider) {
+        await widget.session.loginProvider(_phone.text.trim(), _pass.text);
+      } else {
+        await widget.session.login(_phone.text.trim(), _pass.text);
+      }
     } on ApiError catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -87,8 +92,33 @@ class _LoginScreenState extends State<LoginScreen> {
                   const Text('كابتن أبراج طيبة',
                       style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
-                  const Text('سجّل الدخول لترى رحلاتك', style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 15)),
-                  const SizedBox(height: 28),
+                  Text(_provider ? 'سجّل الدخول لإدارة رحلات مركباتك' : 'سجّل الدخول لترى رحلاتك',
+                      style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 15)),
+                  const SizedBox(height: 22),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      style: SegmentedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        selectedForegroundColor: Brand.navyDeep,
+                        selectedBackgroundColor: Brand.gold,
+                        side: const BorderSide(color: Color(0x66FFFFFF)),
+                      ),
+                      segments: const [
+                        ButtonSegment(value: false, label: Text('سائق'), icon: Icon(Icons.local_taxi_rounded)),
+                        ButtonSegment(value: true, label: Text('مزوّد / صاحب مركبة'), icon: Icon(Icons.business_center_rounded)),
+                      ],
+                      selected: {_provider},
+                      onSelectionChanged: _busy
+                          ? null
+                          : (v) => setState(() {
+                                _provider = v.first;
+                                _error = null;
+                              }),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(color: context.card, borderRadius: BorderRadius.circular(22)),

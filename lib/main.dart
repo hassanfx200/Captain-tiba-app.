@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'app_settings.dart';
 import 'screens/home_screen.dart';
+import 'provider/provider_home.dart';
 import 'screens/login_screen.dart';
 import 'session.dart';
 import 'theme.dart';
@@ -45,9 +46,11 @@ class DriverApp extends StatelessWidget {
         ),
         home: ListenableBuilder(
           listenable: session,
-          builder: (_, __) => session.loggedIn
-              ? HomeScreen(session: session, settings: settings)
-              : LoginScreen(session: session),
+          builder: (_, __) => !session.loggedIn
+              ? LoginScreen(session: session)
+              : session.isProvider
+                  ? ProviderHome(session: session, settings: settings)
+                  : HomeScreen(session: session, settings: settings),
         ),
       ),
     );
