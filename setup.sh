@@ -6,6 +6,7 @@ command -v flutter >/dev/null || { echo "Flutter غير مثبّت. ثبّته �
 if [ ! -d android ]; then
   flutter create --org iq.darb --project-name partner --platforms android .
 fi
+rm -f test/widget_test.dart # اختبار افتراضي يولّده flutter create ولا يخص التطبيق
 cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
 # flutter_secure_storage يحتاج minSdk 23 على الأقل
 for f in android/app/build.gradle android/app/build.gradle.kts; do
