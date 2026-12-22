@@ -125,7 +125,8 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
     if (_tab >= tabs.length) _tab = 0;
     return Scaffold(
       body: IndexedStack(index: _tab, children: [
-        for (var i = 0; i < tabs.length; i++) _opened.contains(i) ? tabs[i].build() : const SizedBox.shrink(),
+        // شاشة المسح لا تبقى حيّة في الخلفية: الكاميرا تعمل فقط حين تكون التبويب المعروض
+        for (var i = 0; i < tabs.length; i++) (tabs[i].label == 'المسح' ? _tab == i : _opened.contains(i)) ? tabs[i].build() : const SizedBox.shrink(),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,

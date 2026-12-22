@@ -14,14 +14,57 @@ class ScanScreen extends StatefulWidget {
   State<ScanScreen> createState() => _ScanScreenState();
 }
 
-class _ScanScreenState extends State<ScanScreen> {
-  final _ctl = MobileScannerController(formats: const [BarcodeFormat.qrCode], detectionSpeed: DetectionSpeed.noDuplicates);
+class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
+  // لا يبدأ تلقائيًا: نبدؤه بأنفسنا ونعيده بعد منح الإذن أو العودة للتطبيق (يمنع بقاء المعاينة سوداء بعد نافذة الإذن)
+  final _ctl = MobileScannerController(formats: const [BarcodeFormat.qrCode], detectionSpeed: DetectionSpeed.noDuplicates, autoStart: false);
+  String? _camError;
+  bool _starting = false;
+  final _manual = TextEditingController();
   bool _busy = false;
   bool _torch = false;
   ({bool ok, String title, String detail, Trip? trip})? _result;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState st) {
+    if (st == AppLifecycleState.resumed) {
+      _start(); // بعد نافذة الإذن أو العودة من الإعدادات
+    } else if (st == AppLifecycleState.paused) {
+      _ctl.stop();
+    }
+  }
+
+  Future<void> _start() async {
+    if (_starting || !mounted) return;
+    _starting = true;
+    try {
+      if (!_ctl.value.isRunning) await _ctl.start();
+      if (mounted) setState(() => _camError = null);
+    } on MobileScannerException catch (e) {
+      if (mounted) setState(() => _camError = _explain(e));
+    } catch (e) {
+      if (mounted) setState(() => _camError = 'تعذّر تشغيل الكاميرا ($e).');
+    } finally {
+      _starting = false;
+    }
+  }
+
+  String _explain(MobileScannerException e) => switch (e.errorCode) {
+        MobileScannerErrorCode.permissionDenied => 'إذن الكاميرا غير ممنوح. افتح إعدادات الهاتف ← التطبيقات ← دَرْب ← الأذونات ← الكاميرا، ثم ارجع واضغط «إعادة المحاولة».',
+        MobileScannerErrorCode.unsupported => 'هذا الجهاز لا يدعم قراءة الرموز بالكاميرا.',
+        _ => 'تعذّر تشغيل الكاميرا${e.errorDetails?.message == null ? '' : ' (${e.errorDetails!.message})'}.',
+      };
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _manual.dispose();
     _ctl.dispose();
     super.dispose();
   }
@@ -40,9 +83,9 @@ class _ScanScreenState extends State<ScanScreen> {
     return (id: id, code: code);
   }
 
-  Future<void> _onDetect(BarcodeCapture cap) async {
+  Future<void> _onDetect(BarcodeCapture? cap, {String? raw}) async {
     if (_busy || _result != null) return;
-    final raw = cap.barcodes.isEmpty ? null : cap.barcodes.first.rawValue;
+    raw ??= (cap == null || cap.barcodes.isEmpty) ? null : cap.barcodes.first.rawValue;
     if (raw == null) return;
     setState(() => _busy = true);
     final p = _parse(raw);
@@ -80,6 +123,24 @@ class _ScanScreenState extends State<ScanScreen> {
     }
   }
 
+  /// بديل عند تعذّر الكاميرا: إعادة المحاولة، أو لصق رابط التحقق من تذكرة المسافر (نفس التحقق على الخادم).
+  Widget _cameraProblem(String msg) => Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Icon(Icons.no_photography_rounded, size: 46, color: context.muted),
+            const SizedBox(height: 12),
+            Text(msg, textAlign: TextAlign.center, style: const TextStyle(height: 1.7)),
+            const SizedBox(height: 14),
+            FilledButton.icon(onPressed: _start, icon: const Icon(Icons.refresh_rounded), label: const Text('إعادة المحاولة')),
+            const SizedBox(height: 22),
+            TextField(controller: _manual, textDirection: TextDirection.ltr, decoration: const InputDecoration(labelText: 'أو الصق رابط التحقق من التذكرة')),
+            const SizedBox(height: 8),
+            OutlinedButton(onPressed: () => _onDetect(null, raw: _manual.text), child: const Text('تحقق وأكّد الصعود')),
+          ]),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final r = _result;
@@ -89,21 +150,18 @@ class _ScanScreenState extends State<ScanScreen> {
           tooltip: 'الفلاش',
           icon: Icon(_torch ? Icons.flash_on_rounded : Icons.flash_off_rounded),
           onPressed: () async {
-            await _ctl.toggleTorch();
-            setState(() => _torch = !_torch);
+            try {
+              await _ctl.toggleTorch();
+              if (mounted) setState(() => _torch = !_torch);
+            } catch (_) {/* الفلاش غير متاح أو الكاميرا متوقفة */}
           },
         ),
       ]),
       body: Stack(children: [
-        MobileScanner(
+        if (_camError != null) _cameraProblem(_camError!) else MobileScanner(
           controller: _ctl,
-          onDetect: _onDetect,
-          errorBuilder: (ctx, err, child) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(28),
-              child: Text('تعذّر تشغيل الكاميرا. تأكد من منح التطبيق إذن الكاميرا من إعدادات الهاتف.', textAlign: TextAlign.center, style: TextStyle(color: ctx.ink)),
-            ),
-          ),
+          onDetect: (c) => _onDetect(c),
+          errorBuilder: (ctx, err, child) => _cameraProblem(_explain(err)),
         ),
         if (r == null)
           Center(
