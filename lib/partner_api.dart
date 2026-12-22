@@ -83,7 +83,7 @@ class PartnerApi {
         token: token,
         driverToken: j['driver_token'] == null ? null : '${j['driver_token']}',
         provider: null,
-        driver: Driver(id: (o['driver_id'] as num?)?.toInt() ?? 0, name: '${o['name']}', phone: '${o['phone']}'),
+        driver: Driver(id: (o['driver_id'] as num?)?.toInt() ?? 0, name: '${o['name']}', phone: '${o['phone']}', scope: '${o['scope'] ?? 'intercity'}', airport: o['airport'] == true),
         ownerId: (o['id'] as num).toInt(),
         ownerDriverId: (o['driver_id'] as num?)?.toInt(),
         name: '${o['name']}',
@@ -192,4 +192,12 @@ class PartnerApi {
   Future<Insights> insights({required String from, required String to}) async => Insights.fromJson(await call('GET', '/insights', query: {'from': from, 'to': to}));
 
   Future<List<Closing>> closings() async => ((await call('GET', '/closings'))['closings'] as List? ?? const []).map((e) => Closing.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+
+  Future<List<ScopeDriver>> scopeDrivers() async {
+    final j = await call('GET', '/drivers');
+    return (j['drivers'] as List).map((e) => ScopeDriver.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+  }
+
+  Future<ScopeDriver> setScope(int id, String scope) async =>
+      ScopeDriver.fromJson(Map<String, dynamic>.from((await call('POST', '/drivers/$id/scope', body: {'scope': scope}))['driver'] as Map));
 }

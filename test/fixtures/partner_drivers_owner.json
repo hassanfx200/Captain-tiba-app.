@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "drivers": [
+  {
+   "id": 196,
+   "name": "مالك أ",
+   "phone": "7738071111",
+   "active": true,
+   "owner": null,
+   "scope": "intercity",
+   "scope_label": "بين المحافظات فقط",
+   "scope_set": false,
+   "airport_ready": false
+  },
+  {
+   "id": 199,
+   "name": "كابتن بلا مطار",
+   "phone": "7748073333",
+   "active": true,
+   "owner": null,
+   "scope": "intercity",
+   "scope_label": "بين المحافظات فقط",
+   "scope_set": false,
+   "airport_ready": false
+  },
+  {
+   "id": 198,
+   "name": "كابتن درب اختبار",
+   "phone": "7758070202",
+   "active": true,
+   "owner": null,
+   "scope": "both",
+   "scope_label": "الاثنان",
+   "scope_set": false,
+   "airport_ready": true
+  }
+ ],
+ "scopes": {
+  "intercity": "بين المحافظات فقط",
+  "airport": "درب المطار فقط",
+  "both": "الاثنان"
+ }
+}

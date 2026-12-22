@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "token": "7100f457e158a5da757a0ed98f517246c89f5955ca6af477db664086b181e0ad",
+ "role": "owner",
+ "owner": {
+  "id": 34,
+  "name": "مالك أ",
+  "phone": "7738071111",
+  "carrier_id": 183,
+  "carrier": "P140 6EC69F",
+  "driver_id": 196,
+  "scope": "intercity",
+  "airport": false
+ },
+ "driver_token": "37c595028fc235cdc8fa9ca90869423ef56de9ab5acaa8ef6aebcd18471199a5"
+}

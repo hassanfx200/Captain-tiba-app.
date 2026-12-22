@@ -8,6 +8,7 @@ import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'notifications_screen.dart';
+import 'scope_screen.dart';
 
 /// حسابي: الهوية، المظهر وحجم الخط، قفل PIN، الدعم والصفحات القانونية من إعدادات الخادم، والخروج.
 class AccountTab extends StatefulWidget {
@@ -93,6 +94,19 @@ class _AccountTabState extends State<AccountTab> {
             ]),
           ]),
           const SizedBox(height: 12),
+          if (s.isProvider || s.isOwner) ...[
+            Section('الكباتن', [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.local_taxi_rounded, color: context.accent),
+                title: const Text('نطاق عمل الكباتن'),
+                subtitle: const Text('بين المحافظات أو «درب المطار» أو الاثنان'),
+                trailing: const Icon(Icons.chevron_left_rounded),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ScopeScreen(session: s))),
+              ),
+            ]),
+            const SizedBox(height: 12),
+          ],
           Section('المظهر', [
             SegmentedButton<ThemeMode>(
               segments: const [

@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "month_trips": 1,
+ "month_earned": {
+  "IQD": 29750,
+  "USD": 0
+ },
+ "balance": {
+  "IQD": -5250,
+  "USD": 0
+ },
+ "on_duty": true,
+ "collects_cash": true,
+ "vehicle": ""
+}

@@ -33,6 +33,7 @@ class Session extends ChangeNotifier {
   bool get isProvider => role == 'provider';
   bool get isOwner => role == 'owner';
   bool get isDriver => role == 'driver';
+  bool get hasAirport => (isDriver || isOwner) && (driver?.airport ?? false); // مفعّل لـ«درب المطار»
   bool get hasTrips => isDriver || isOwner; // يملك رحلات على مسارات الكابتن
   bool get loggedIn => role.isNotEmpty && partner.token != null;
   String get server => api.baseUrl;
@@ -71,7 +72,7 @@ class Session extends ChangeNotifier {
       } else {
         final id = prefs.getInt('driver_id');
         if (dtok != null && id != null) {
-          driver = Driver(id: id, name: name, phone: phone);
+          driver = Driver(id: id, name: name, phone: phone, scope: prefs.getString('driver_scope') ?? 'intercity', airport: prefs.getBool('driver_airport') ?? false);
           if (r == 'owner') ownerId = prefs.getInt('owner_id');
         } else {
           role = '';
@@ -124,7 +125,11 @@ class Session extends ChangeNotifier {
       await prefs.setInt('provider_carrier_id', r.provider!.carrierId);
       await prefs.setString('provider_carrier', r.provider!.carrier);
     }
-    if (r.driver != null) await prefs.setInt('driver_id', r.driver!.id);
+    if (r.driver != null) {
+      await prefs.setInt('driver_id', r.driver!.id);
+      await prefs.setString('driver_scope', r.driver!.scope);
+      await prefs.setBool('driver_airport', r.driver!.airport);
+    }
     if (r.ownerId != null) await prefs.setInt('owner_id', r.ownerId!);
     notifyListeners();
   }
@@ -204,7 +209,7 @@ class Session extends ChangeNotifier {
     phone = '';
     await queue.clear();
     final p = await SharedPreferences.getInstance();
-    for (final k in ['role', 'user_name', 'user_phone', 'provider_id', 'provider_carrier_id', 'provider_carrier', 'driver_id', 'owner_id', 'trips_cache', 'ptrips_cache']) {
+    for (final k in ['role', 'user_name', 'user_phone', 'provider_id', 'provider_carrier_id', 'provider_carrier', 'driver_id', 'driver_scope', 'driver_airport', 'owner_id', 'trips_cache', 'ptrips_cache']) {
       await p.remove(k);
     }
     try {

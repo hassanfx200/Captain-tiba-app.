@@ -12,6 +12,7 @@ import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'account_tab.dart';
+import 'airport_tab.dart';
 import 'finance_tab.dart';
 import 'home_screen.dart';
 import 'network_tab.dart';
@@ -101,6 +102,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
         (label: 'العروض', icon: Icons.local_offer_rounded, badge: _offers, build: () => OwnerDealsTab(session: s, onOffers: (n) {
               if (mounted && n != _offers) setState(() => _offers = n);
             })),
+        if (s.hasAirport) (label: 'المطار', icon: Icons.local_taxi_rounded, badge: 0, build: () => AirportTab(session: s)),
         (label: 'المالية', icon: Icons.account_balance_wallet_rounded, badge: 0, build: () => FinanceTab(session: s)),
         (label: 'الشبكة', icon: Icons.hub_rounded, badge: 0, build: () => NetworkTab(session: s)),
         (label: 'حسابي', icon: Icons.person_rounded, badge: _unread, build: () => AccountTab(session: s, settings: widget.settings, unread: _unread)),
@@ -109,6 +111,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
     return [
       (label: 'الرحلات', icon: Icons.route_rounded, badge: 0, build: () => HomeScreen(session: s, settings: widget.settings)),
       (label: 'المسح', icon: Icons.qr_code_scanner_rounded, badge: 0, build: () => ScanScreen(session: s)),
+      if (s.hasAirport) (label: 'المطار', icon: Icons.local_taxi_rounded, badge: 0, build: () => AirportTab(session: s)),
       (label: 'الأرباح', icon: Icons.account_balance_wallet_rounded, badge: 0, build: () => FinanceTab(session: s)),
       (label: 'حسابي', icon: Icons.person_rounded, badge: _unread, build: () => AccountTab(session: s, settings: widget.settings, unread: _unread)),
     ];

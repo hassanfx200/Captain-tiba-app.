@@ -9,7 +9,8 @@ import '../theme.dart';
 /// مسح QR التذكرة لتأكيد صعود المسافر. التحقق كله على الخادم: التوقيع، وأن الرحلة لهذا السائق، وحالتها.
 class ScanScreen extends StatefulWidget {
   final Session session;
-  const ScanScreen({super.key, required this.session});
+  final bool airport; // تذاكر «درب المطار»: التحقق على مسار المطار
+  const ScanScreen({super.key, required this.session, this.airport = false});
   @override
   State<ScanScreen> createState() => _ScanScreenState();
 }
@@ -88,7 +89,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     raw ??= (cap == null || cap.barcodes.isEmpty) ? null : cap.barcodes.first.rawValue;
     if (raw == null) return;
     setState(() => _busy = true);
-    final p = _parse(raw);
+    final p = widget.airport ? (id: 0, code: raw.trim()) : _parse(raw);
     if (p == null) {
       setState(() {
         _busy = false;
@@ -97,6 +98,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       return;
     }
     try {
+      if (widget.airport) {
+        final a = await widget.session.api.airportBoard(p.code);
+        final owe = a.collect != null ? 'حصّل نقدًا ${money(a.collect!)}.' : 'الدفع مكتمل.';
+        setState(() => _result = (ok: true, title: 'تم تأكيد الصعود', detail: '${a.passenger} · ${a.pax} ركاب\n${a.from} ← ${a.to}\n$owe', trip: null));
+        return;
+      }
       final r = await widget.session.api.board(p.id, p.code);
       final t = r.trip;
       final owe = t.collect != null ? 'حصّل نقدًا ${money(t.collect!)}.' : 'الدفع مكتمل.';

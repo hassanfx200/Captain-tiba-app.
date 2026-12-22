@@ -97,6 +97,21 @@ class Api {
     return BoardResult(j['already'] == true, _trip(j));
   }
 
+  // ---- درب المطار (نفس حساب الكابتن)
+  AirportTrip _at(Map<String, dynamic> j) => AirportTrip.fromJson(j['trip'] as Map<String, dynamic>);
+
+  Future<({AirportTrips result, Map<String, dynamic> raw})> airportTrips() async {
+    final j = await _call('GET', '/airport/trips');
+    List<AirportTrip> map(dynamic l) => (l as List).map((e) => AirportTrip.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+    return (result: AirportTrips(map(j['active']), map(j['done']), j['on_duty'] == true), raw: {'active': j['active'], 'done': j['done'], 'on_duty': j['on_duty']});
+  }
+
+  Future<AirportTrip> airportTrip(int id) async => _at(await _call('GET', '/airport/trips/$id'));
+  Future<AirportTrip> airportStatus(int id, String to, {String note = ''}) async => _at(await _call('POST', '/airport/trips/$id/status', {'to': to, if (note.isNotEmpty) 'note': note}));
+  Future<AirportTrip> airportBoard(String code) async => _at(await _call('POST', '/airport/board', {'code': code}));
+  Future<bool> airportDuty(bool on) async => (await _call('POST', '/airport/duty', {'on': on}))['on_duty'] == true;
+  Future<AirportStats> airportStats() async => AirportStats.fromJson(await _call('GET', '/airport/stats'));
+
   Future<Stats> stats() async => Stats.fromJson(await _call('GET', '/stats'));
 
   /// استغاثة: تصل الإدارة فورًا مع الموقع إن توفّر. تعيد true إن كانت مكررة خلال 10 دقائق.

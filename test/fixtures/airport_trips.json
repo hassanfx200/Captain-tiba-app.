@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "active": [
+  {
+   "id": 1041,
+   "ref": "TX-2026-0809",
+   "status": "assigned",
+   "status_label": "أُسند لكابتن",
+   "direction": "to_airport",
+   "direction_label": "من البيت/الفندق إلى المطار",
+   "airport": "مطار بغداد الدولي",
+   "airport_code": "BGW",
+   "pickup_at": "2026-12-25T02:21:00+03:00",
+   "flight_no": "",
+   "from": "المنصور شارع 14",
+   "to": "مطار بغداد الدولي",
+   "meeting_point": "المنصور شارع 14",
+   "place_details": "",
+   "passenger": "اختبار درب",
+   "phone": "07812223344",
+   "pax": 2,
+   "bags": 1,
+   "notes": "",
+   "free_wait_min": 75,
+   "collect": {
+    "amount": 35000,
+    "currency": "IQD"
+   },
+   "payout": {
+    "amount": 29750,
+    "currency": "IQD"
+   },
+   "boarded": false,
+   "next": [
+    "accepted",
+    "pending_assign",
+    "on_way"
+   ],
+   "can_board_scan": true,
+   "nav": {
+    "pickup": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%20%D8%B4%D8%A7%D8%B1%D8%B9%2014",
+    "airport": "https://www.google.com/maps/dir/?api=1&destination=33.262539,44.234578"
+   }
+  }
+ ],
+ "done": [],
+ "on_duty": true
+}

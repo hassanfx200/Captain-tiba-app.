@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "role": "driver",
+ "token": "428fe963e12f4d5a8b47858ab5cbb11ae4920a639e1e7bcb7c201176f9444625",
+ "driver": {
+  "id": 198,
+  "name": "كابتن درب اختبار",
+  "phone": "7758070202",
+  "scope": "both",
+  "airport": true
+ }
+}

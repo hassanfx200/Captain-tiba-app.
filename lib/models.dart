@@ -2,9 +2,12 @@ class Driver {
   final int id;
   final String name;
   final String phone;
-  Driver({required this.id, required this.name, required this.phone});
-  factory Driver.fromJson(Map<String, dynamic> j) =>
-      Driver(id: (j['id'] as num).toInt(), name: '${j['name']}', phone: '${j['phone']}');
+  final String scope; // intercity | airport | both
+  final bool airport; // مفعّل لخدمة «درب المطار»
+  Driver({required this.id, required this.name, required this.phone, this.scope = 'intercity', this.airport = false});
+  factory Driver.fromJson(Map<String, dynamic> j) => Driver(
+      id: (j['id'] as num).toInt(), name: '${j['name']}', phone: '${j['phone']}', scope: '${j['scope'] ?? 'intercity'}', airport: j['airport'] == true);
+  bool get intercity => scope != 'airport';
 }
 
 class Collect {
@@ -132,4 +135,55 @@ class BoardResult {
   final bool already;
   final Trip trip;
   BoardResult(this.already, this.trip);
+}
+
+
+/// رحلة «درب المطار» كما يراها الكابتن.
+class AirportTrip {
+  final int id;
+  final String ref, status, statusLabel, direction, directionLabel, airport, airportCode, from, to, meetingPoint, placeDetails, passenger, phone, notes, flightNo;
+  final DateTime pickupAt;
+  final int pax, bags, freeWaitMin;
+  final Collect? collect, payout;
+  final bool boarded, canBoardScan;
+  final List<String> next;
+  final String navPickup, navAirport;
+  AirportTrip({
+    required this.id, required this.ref, required this.status, required this.statusLabel, required this.direction, required this.directionLabel,
+    required this.airport, required this.airportCode, required this.from, required this.to, required this.meetingPoint, required this.placeDetails,
+    required this.passenger, required this.phone, required this.notes, required this.flightNo, required this.pickupAt, required this.pax, required this.bags,
+    required this.freeWaitMin, required this.collect, required this.payout, required this.boarded, required this.canBoardScan, required this.next,
+    required this.navPickup, required this.navAirport,
+  });
+  static Collect? _c(dynamic v) => v is Map ? Collect(((v['amount'] ?? 0) as num).toDouble(), '${v['currency'] ?? 'IQD'}') : null;
+  factory AirportTrip.fromJson(Map<String, dynamic> j) {
+    final nav = j['nav'] is Map ? Map<String, dynamic>.from(j['nav'] as Map) : <String, dynamic>{};
+    String s(String k) => '${j[k] ?? ''}';
+    int n(String k) => j[k] is num ? (j[k] as num).toInt() : 0;
+    return AirportTrip(
+      id: n('id'), ref: s('ref'), status: s('status'), statusLabel: s('status_label'), direction: s('direction'), directionLabel: s('direction_label'),
+      airport: s('airport'), airportCode: s('airport_code'), from: s('from'), to: s('to'), meetingPoint: s('meeting_point'), placeDetails: s('place_details'),
+      passenger: s('passenger'), phone: s('phone'), notes: s('notes'), flightNo: s('flight_no'),
+      pickupAt: DateTime.tryParse(s('pickup_at'))?.toLocal() ?? DateTime.now(), pax: n('pax'), bags: n('bags'), freeWaitMin: n('free_wait_min'),
+      collect: _c(j['collect']), payout: _c(j['payout']), boarded: j['boarded'] == true, canBoardScan: j['can_board_scan'] == true,
+      next: j['next'] is List ? (j['next'] as List).map((e) => '$e').toList() : const [], navPickup: '${nav['pickup'] ?? ''}', navAirport: '${nav['airport'] ?? ''}',
+    );
+  }
+}
+
+class AirportTrips {
+  final List<AirportTrip> active, done;
+  final bool onDuty;
+  AirportTrips(this.active, this.done, this.onDuty);
+}
+
+class AirportStats {
+  final int monthTrips;
+  final Map<String, double> earned, balance;
+  final bool onDuty, collectsCash;
+  final String vehicle;
+  AirportStats(this.monthTrips, this.earned, this.balance, this.onDuty, this.collectsCash, this.vehicle);
+  static Map<String, double> _m(dynamic v) => v is Map ? {for (final e in v.entries) '${e.key}': (e.value as num).toDouble()} : <String, double>{};
+  factory AirportStats.fromJson(Map<String, dynamic> j) => AirportStats(
+      (j['month_trips'] as num? ?? 0).toInt(), _m(j['month_earned']), _m(j['balance']), j['on_duty'] == true, j['collects_cash'] == true, '${j['vehicle'] ?? ''}');
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:partner/api.dart' show ApiError;
+import 'package:partner/models.dart' show AirportTrip, AirportStats, Driver;
 import 'package:partner/partner_api.dart';
 import 'package:partner/partner_models.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,7 @@ PartnerApi apiWith(Map<String, dynamic> body, {int code = 200, void Function(htt
     }));
 
 void main() {
+  airportTests();
   group('تحليل الردود الحقيقية', () {
     test('الإعدادات العامة', () {
       final c = PartnerConfig.fromJson(fx('partner_config'));
@@ -201,6 +203,31 @@ void main() {
       await apiWith({'ok': true, 'push_enabled': false}, spy: (r) => seen = r).pushRegister('abc');
       expect(seen.url.path, '/api/partner/push/register');
       expect((jsonDecode(seen.body) as Map)['token'], 'abc');
+    });
+  });
+}
+
+void airportTests() {
+  group('درب المطار (حساب الكابتن الموحّد)', () {
+    test('رحلات المطار وإحصاءاتها', () {
+      final j = fx('airport_trips');
+      final t = AirportTrip.fromJson(Map<String, dynamic>.from((j['active'] as List).first as Map));
+      expect(t.ref, startsWith('TX-'));
+      expect(t.next, isNotEmpty);
+      expect(t.pax, greaterThan(0));
+      final st = AirportStats.fromJson(fx('airport_stats'));
+      expect(st.monthTrips, greaterThanOrEqualTo(0));
+    });
+    test('تسجيل دخول كابتن مطار يحمل النطاق', () {
+      final j = fx('partner_login_driver_airport');
+      final d = Driver.fromJson(Map<String, dynamic>.from(j['driver'] as Map));
+      expect(d.airport, true);
+      expect(['airport', 'both'], contains(d.scope));
+    });
+    test('قائمة نطاق الكباتن لصاحب المركبة', () {
+      final l = (fx('partner_drivers_owner')['drivers'] as List).map((e) => ScopeDriver.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+      expect(l, isNotEmpty);
+      expect(l.first.scopeLabel, isNotEmpty);
     });
   });
 }

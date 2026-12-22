@@ -356,3 +356,17 @@ class Closing {
         closing: _n(j['closing']).toDouble(),
       );
 }
+
+
+/// كابتن يديره المزوّد/المالك مع نطاق عمله (بين المحافظات / درب المطار / الاثنان).
+class ScopeDriver {
+  final int id;
+  final String name, phone, scope, scopeLabel;
+  final String? owner;
+  final bool active, scopeSet, airportReady;
+  ScopeDriver({required this.id, required this.name, required this.phone, required this.scope, required this.scopeLabel, required this.owner,
+      required this.active, required this.scopeSet, required this.airportReady});
+  factory ScopeDriver.fromJson(Map<String, dynamic> j) => ScopeDriver(
+        id: (j['id'] as num).toInt(), name: '${j['name']}', phone: '${j['phone']}', scope: '${j['scope']}', scopeLabel: '${j['scope_label'] ?? ''}',
+        owner: j['owner'] == null ? null : '${j['owner']}', active: j['active'] == true, scopeSet: j['scope_set'] == true, airportReady: j['airport_ready'] == true);
+}
