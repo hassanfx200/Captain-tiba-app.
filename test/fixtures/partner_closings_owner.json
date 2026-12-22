@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "closings": [
+  {
+   "month": "2026-01",
+   "party": "P137 أ 0058F4",
+   "currency": "IQD",
+   "opening": 0,
+   "in": 100000,
+   "out": 0,
+   "closing": 100000
+  }
+ ]
+}

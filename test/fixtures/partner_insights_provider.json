@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "insights": {
+  "from": "2026-12-01",
+  "to": "2026-12-23",
+  "by_owner": [
+   {
+    "label": "مالك فحص",
+    "currency": "IQD",
+    "trips": 1,
+    "company": 130000,
+    "owner": 100000,
+    "margin": 30000
+   }
+  ],
+  "by_route": [
+   {
+    "label": "بغداد ← البصرة",
+    "currency": "IQD",
+    "trips": 1,
+    "company": 130000,
+    "owner": 100000,
+    "margin": 30000
+   }
+  ],
+  "totals": {
+   "IQD": {
+    "trips": 1,
+    "company": 130000,
+    "owner": 100000,
+    "margin": 30000
+   }
+  },
+  "loss_trips": 0
+ }
+}

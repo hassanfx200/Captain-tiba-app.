@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../api.dart' show ApiError;
 import '../config.dart';
 import '../format.dart';
@@ -23,6 +24,8 @@ class _OwnerDealsTabState extends State<OwnerDealsTab> {
   bool _loading = true;
   bool _busy = false;
   Timer? _timer;
+  final Set<int> _seenOffers = {};
+  bool _first = true;
   Session get s => widget.session;
 
   @override
@@ -43,6 +46,17 @@ class _OwnerDealsTabState extends State<OwnerDealsTab> {
     try {
       final d = await s.partner.ownerDeals();
       if (!mounted) return;
+      // تنبيه صوتي واهتزاز عند وصول عرض جديد أثناء فتح التطبيق (بعد أول تحميل)
+      final fresh = d.offers.where((o) => !_seenOffers.contains(o.id)).toList();
+      _seenOffers
+        ..clear()
+        ..addAll(d.offers.map((o) => o.id));
+      if (!_first && fresh.isNotEmpty) {
+        SystemSound.play(SystemSoundType.alert);
+        HapticFeedback.heavyImpact();
+        if (mounted) toast(context, fresh.length == 1 ? 'وصلك عرض رحلة جديد.' : 'وصلتك ${fresh.length} عروض جديدة.');
+      }
+      _first = false;
       setState(() {
         _d = d;
         _error = null;
@@ -157,6 +171,7 @@ class _OwnerDealsTabState extends State<OwnerDealsTab> {
         ]),
         if (d.mode == 'per_seat') Padding(padding: const EdgeInsets.only(top: 8), child: Text('مستحقك الحالي: ${moneyAmt(d.ownerAmount, d.currency)} (يُحسب على المقاعد عند الانطلاق).', style: TextStyle(color: context.muted, fontSize: 13))),
         if (d.driverName.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text('الكابتن: ${d.driverName}${d.driverFee != null ? ' — أجره ${moneyAmt(d.driverFee!, d.currency)}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700))),
+        if (d.status == 'offered' && d.expiresAt != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('رُدّ قبل ${whenLabel(d.expiresAt!)} وإلا تنتهي مهلة العرض.', style: const TextStyle(color: Brand.warn, fontWeight: FontWeight.w800))),
         if (d.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text('ملاحظة المزوّد: ${d.note}', style: TextStyle(color: context.muted))),
         if (d.status == 'rejected' && d.replyNote.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text('سبب رفضك: ${d.replyNote}', style: TextStyle(color: context.muted))),
         if (d.accrued) Padding(padding: const EdgeInsets.only(top: 8), child: Text('رُحّل المبلغ إلى حسابك: ${moneyAmt(d.ownerAmount, d.currency)}', style: const TextStyle(color: Brand.ok, fontWeight: FontWeight.w800))),

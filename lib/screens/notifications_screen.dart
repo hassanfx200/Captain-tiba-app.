@@ -56,6 +56,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (k.contains('pay')) return Icons.payments_rounded;
     if (k.contains('assign')) return Icons.assignment_ind_rounded;
     if (k.contains('offer')) return Icons.local_offer_rounded;
+    if (k.contains('doc')) return Icons.badge_rounded;
+    if (k.contains('expired')) return Icons.timer_off_rounded;
     return Icons.notifications_rounded;
   }
 

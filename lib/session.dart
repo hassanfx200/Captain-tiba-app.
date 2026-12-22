@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'api.dart';
 import 'config.dart';
+import 'errors.dart';
 import 'location_service.dart';
 import 'models.dart';
 import 'offline_queue.dart';
@@ -91,6 +92,7 @@ class Session extends ChangeNotifier {
     api.baseUrl = u;
     partner.baseUrl = u;
     papi.baseUrl = u;
+    ErrorReporter.server = u;
     notifyListeners();
   }
 
@@ -129,7 +131,12 @@ class Session extends ChangeNotifier {
 
   Future<void> registerPush(String token) async {
     fcm = token;
-    if (!loggedIn || !hasTrips) return;
+    if (!loggedIn) return;
+    // إشعارات الشريك (مزوّد/مالك/كابتن): عروض، دفعات، وثائق تنتهي
+    try {
+      await partner.pushRegister(token);
+    } catch (_) {}
+    if (!hasTrips) return;
     try {
       await api.registerDevice(token);
     } catch (_) {}
@@ -179,6 +186,11 @@ class Session extends ChangeNotifier {
 
   Future<void> logout({bool remote = true}) async {
     if (hasTrips) await loc.stop();
+    if (remote && fcm != null && partner.token != null) {
+      try {
+        await partner.pushUnregister(fcm!);
+      } catch (_) {}
+    }
     if (remote && hasTrips && api.token != null) await api.logout(fcm); // يفصل الجهاز عن الإشعارات ويُنهي رمز الكابتن
     if (remote && partner.token != null && partner.token != api.token) await partner.logout();
     partner.token = null;

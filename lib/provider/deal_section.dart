@@ -57,11 +57,11 @@ class _DealSectionState extends State<DealSection> {
       toast(context, 'لا أصحاب مركبات فعّالين. أضف واحدًا من تبويب «الشبكة».', bad: true);
       return;
     }
-    final r = await showModalBottomSheet<({int owner, String mode, double price, String note})>(context: context, isScrollControlled: true, builder: (_) => _OfferSheet(owners: owners));
+    final r = await showModalBottomSheet<({int owner, String mode, double price, String note, int hours})>(context: context, isScrollControlled: true, builder: (_) => _OfferSheet(owners: owners));
     if (r == null) return;
     setState(() => _busy = true);
     try {
-      await s.partner.offer(widget.departureId, ownerId: r.owner, mode: r.mode, price: r.price, note: r.note);
+      await s.partner.offer(widget.departureId, ownerId: r.owner, mode: r.mode, price: r.price, note: r.note, respondHours: r.hours);
       if (mounted) toast(context, 'أُرسل العرض. سيصله إشعار ليقبل أو يرفض.');
       await _load();
       await widget.onChanged();
@@ -107,6 +107,8 @@ class _DealSectionState extends State<DealSection> {
         ]),
         if (d.margin != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('هامشك التقديري: ${moneyAmt(d.margin!, d.currency)}${d.mode == 'per_seat' ? ' (يتغير مع المقاعد المحجوزة)' : ''}', style: TextStyle(fontWeight: FontWeight.w800, color: d.margin! >= 0 ? Brand.ok : Brand.bad))),
         if (d.driverName.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('الكابتن: ${d.driverName}', style: const TextStyle(fontWeight: FontWeight.w700))),
+        if (d.status == 'offered' && d.expiresAt != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('مهلة الرد تنتهي ${whenLabel(d.expiresAt!)}', style: TextStyle(color: context.muted))),
+        if (d.status == 'expired') Padding(padding: const EdgeInsets.only(top: 6), child: Text('انتهت المهلة دون رد. يمكنك عرض الرحلة على غيره.', style: TextStyle(color: context.muted))),
         if (d.status == 'rejected' && d.replyNote.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('سبب الرفض: ${d.replyNote}', style: TextStyle(color: context.muted))),
         if (d.accrued) Padding(padding: const EdgeInsets.only(top: 6), child: Text('رُحّل المبلغ إلى حساب صاحب المركبة.', style: TextStyle(color: context.muted, fontSize: 13))),
       ],
@@ -129,6 +131,7 @@ class _OfferSheet extends StatefulWidget {
 class _OfferSheetState extends State<_OfferSheet> {
   int? _owner;
   String _mode = 'fixed_trip';
+  int _hours = 0; // 0 = بلا مهلة (يحدده المزوّد، لا قيمة افتراضية من النظام)
   final _price = TextEditingController(), _note = TextEditingController();
   String? _err;
 
@@ -168,6 +171,21 @@ class _OfferSheetState extends State<_OfferSheet> {
             decoration: InputDecoration(labelText: _mode == 'fixed_trip' ? 'مبلغ الرحلة كاملة' : 'المبلغ عن كل مقعد محجوز', suffixText: 'د.ع', errorText: _err),
           ),
           const SizedBox(height: 12),
+          DropdownButtonFormField<int>(
+            value: _hours,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'مهلة الرد'),
+            items: const [
+              DropdownMenuItem(value: 0, child: Text('بلا مهلة')),
+              DropdownMenuItem(value: 1, child: Text('ساعة واحدة')),
+              DropdownMenuItem(value: 3, child: Text('3 ساعات')),
+              DropdownMenuItem(value: 6, child: Text('6 ساعات')),
+              DropdownMenuItem(value: 12, child: Text('12 ساعة')),
+              DropdownMenuItem(value: 24, child: Text('24 ساعة')),
+            ],
+            onChanged: (v) => setState(() => _hours = v ?? 0),
+          ),
+          const SizedBox(height: 12),
           TextField(controller: _note, maxLength: 200, decoration: const InputDecoration(labelText: 'ملاحظة لصاحب المركبة (اختياري)')),
           const SizedBox(height: 8),
           FilledButton(
@@ -177,7 +195,7 @@ class _OfferSheetState extends State<_OfferSheet> {
                 setState(() => _err = 'اختر صاحب المركبة واكتب سعرًا صحيحًا.');
                 return;
               }
-              Navigator.pop(context, (owner: _owner!, mode: _mode, price: p, note: _note.text.trim()));
+              Navigator.pop(context, (owner: _owner!, mode: _mode, price: p, note: _note.text.trim(), hours: _hours));
             },
             child: const Text('إرسال العرض'),
           ),

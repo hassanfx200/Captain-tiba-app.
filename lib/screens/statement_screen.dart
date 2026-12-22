@@ -109,6 +109,29 @@ class _StatementScreenState extends State<StatementScreen> {
       ),
       body: Column(children: [
         Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
+          child: Wrap(spacing: 8, children: [
+            ActionChip(label: const Text('هذا الشهر'), onPressed: () {
+              final n = DateTime.now();
+              _from = DateTime(n.year, n.month, 1);
+              _to = n;
+              _load();
+            }),
+            ActionChip(label: const Text('الشهر الماضي'), onPressed: () {
+              final n = DateTime.now();
+              _from = DateTime(n.year, n.month - 1, 1);
+              _to = DateTime(n.year, n.month, 0);
+              _load();
+            }),
+            ActionChip(label: const Text('آخر 3 أشهر'), onPressed: () {
+              final n = DateTime.now();
+              _from = DateTime(n.year, n.month - 3, n.day);
+              _to = n;
+              _load();
+            }),
+          ]),
+        ),
+        Padding(
           padding: const EdgeInsets.all(14),
           child: OutlinedButton.icon(
             icon: const Icon(Icons.date_range_rounded),

@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../app_settings.dart';
 import '../config.dart';
+import '../provider/insights_screen.dart';
 import '../provider/provider_state.dart';
 import '../provider/provider_statement_tab.dart';
 import '../provider/provider_trips_tab.dart';
+import '../push.dart';
 import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -28,6 +31,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
   int _tab = 0;
   int _unread = 0;
   int _offers = 0;
+  bool _polled = false;
   final _opened = <int>{0};
   Timer? _timer;
   ProviderState? _pst;
@@ -41,6 +45,15 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
       _pst = ProviderState(s)..loadAll();
     }
     _poll();
+    if (s.isProvider) {
+      // الكابتن وصاحب المركبة يبدأ لديهما من شاشة الرحلات؛ المزوّد بلا شاشة رحلات كابتن فيبدأ هنا
+      PushService.start(s, (title, body) {
+        if (!mounted) return;
+        toast(context, '$title — $body');
+        _poll();
+        _pst?.loadAll(silent: true);
+      });
+    }
     _timer = Timer.periodic(AppConfig.pollEvery, (_) {
       _poll();
       _pst?.loadAll(silent: true);
@@ -63,6 +76,11 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
   Future<void> _poll() async {
     try {
       final n = await s.partner.unread();
+      if (mounted && n > _unread && _polled) {
+        SystemSound.play(SystemSoundType.alert); // إشعار جديد أثناء فتح التطبيق
+        HapticFeedback.mediumImpact();
+      }
+      _polled = true;
       if (mounted && n != _unread) setState(() => _unread = n);
     } catch (_) {}
   }
@@ -147,7 +165,13 @@ class _ProviderFinance extends StatelessWidget {
   Widget build(BuildContext context) => DefaultTabController(
         length: 2,
         child: Scaffold(
-          appBar: AppBar(title: const Text('المالية'), bottom: const TabBar(tabs: [Tab(text: 'مع الشركة'), Tab(text: 'مع أصحاب المركبات')])),
+          appBar: AppBar(title: const Text('المالية'), actions: [
+            IconButton(
+              tooltip: 'ربحية الاتفاقيات',
+              icon: const Icon(Icons.insights_rounded),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => InsightsScreen(session: session))),
+            ),
+          ], bottom: const TabBar(tabs: [Tab(text: 'مع الشركة'), Tab(text: 'مع أصحاب المركبات')])),
           body: TabBarView(children: [
             ListenableBuilder(
               listenable: st,

@@ -155,4 +155,52 @@ void main() {
       expect(() => api.config(), throwsA(isA<ApiError>().having((e) => e.network, 'network', true)));
     });
   });
+
+  group('حزمة 1.38.0: مهلة العرض، التحليلات، الإغلاق الشهري', () {
+    List<Deal> deals(String key) => (fx('partner_deals_owner_deadline')[key] as List).map((e) => Deal.fromJson(e as Map<String, dynamic>)).toList();
+
+    test('عرض بمهلة يحمل expiresAt وعرض بلا مهلة بلا قيمة', () {
+      final offers = deals('offers');
+      final withDeadline = offers.firstWhere((x) => x.expiresAt != null);
+      expect(withDeadline.canRespond, true);
+      expect(deals('active').every((x) => x.expiresAt == null), true);
+    });
+
+    test('حالة expired تُعرض عربيًا', () {
+      final j = Map<String, dynamic>.from((fx('partner_deals_owner_deadline')['offers'] as List).first as Map)..['status'] = 'expired';
+      expect(Deal.fromJson(j).statusLabel, 'انتهت المهلة');
+    });
+
+    test('تحليلات المزوّد من رد حقيقي', () {
+      final i = Insights.fromJson(fx('partner_insights_provider'));
+      expect(i.byOwner.first.margin, 30000);
+      expect(i.byRoute, isNotEmpty);
+      expect(i.totals['IQD']!.trips, 1);
+      expect(i.totals['IQD']!.margin, 30000);
+      expect(i.lossTrips, 0);
+    });
+
+    test('الإغلاق الشهري من رد حقيقي', () {
+      final l = (fx('partner_closings_owner')['closings'] as List).map((e) => Closing.fromJson(e as Map<String, dynamic>)).toList();
+      expect(l.first.month, '2026-01');
+      expect(l.first.closing, 100000);
+      expect(l.first.inn, 100000);
+    });
+
+    test('العرض يرسل respond_hours فقط عند وجود مهلة', () async {
+      final seen = <Map<String, dynamic>>[];
+      final api = apiWith({'ok': true, 'deal': null}, spy: (r) => seen.add(jsonDecode(r.body) as Map<String, dynamic>));
+      await api.offer(1, ownerId: 2, mode: 'fixed_trip', price: 1000);
+      await api.offer(1, ownerId: 2, mode: 'fixed_trip', price: 1000, respondHours: 6);
+      expect(seen[0].containsKey('respond_hours'), false);
+      expect(seen[1]['respond_hours'], 6);
+    });
+
+    test('تسجيل جهاز الإشعارات', () async {
+      late http.Request seen;
+      await apiWith({'ok': true, 'push_enabled': false}, spy: (r) => seen = r).pushRegister('abc');
+      expect(seen.url.path, '/api/partner/push/register');
+      expect((jsonDecode(seen.body) as Map)['token'], 'abc');
+    });
+  });
 }

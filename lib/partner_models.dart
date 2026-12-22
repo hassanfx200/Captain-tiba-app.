@@ -164,14 +164,14 @@ class Deal {
   final String status, mode, currency, note, replyNote, from, to, tripStatus, ownerName, driverName;
   final double price, ownerAmount;
   final double? driverFee, companyAmount, margin;
-  final DateTime? departAt;
+  final DateTime? departAt, expiresAt;
   final bool accrued, canRespond, canCancel, canAssign;
   const Deal({
     required this.id, required this.departureId, required this.seatsSold, required this.seatsTotal, required this.ownerId,
     required this.driverId, required this.status, required this.mode, required this.currency, required this.note,
     required this.replyNote, required this.from, required this.to, required this.tripStatus, required this.ownerName,
     required this.driverName, required this.price, required this.ownerAmount, required this.driverFee,
-    required this.companyAmount, required this.margin, required this.departAt, required this.accrued,
+    required this.companyAmount, required this.margin, required this.departAt, this.expiresAt, required this.accrued,
     required this.canRespond, required this.canCancel, required this.canAssign,
   });
 
@@ -200,6 +200,7 @@ class Deal {
       companyAmount: co is Map ? _n(co['amount']).toDouble() : null,
       margin: co is Map ? _n(co['margin']).toDouble() : null,
       departAt: DateTime.tryParse(_s(j['depart_at']))?.toLocal(),
+      expiresAt: DateTime.tryParse(_s(j['expires_at']))?.toLocal(),
       accrued: j['accrued'] == true,
       canRespond: j['can_respond'] == true,
       canCancel: j['can_cancel'] == true,
@@ -213,6 +214,7 @@ class Deal {
         'accepted' => accrued ? 'رُحّلت' : 'مقبول',
         'rejected' => 'مرفوض',
         'cancelled' => 'ملغى',
+        'expired' => 'انتهت المهلة',
         _ => status,
       };
 }
@@ -305,4 +307,52 @@ bool versionLess(String a, String b) {
     if (x[i] != y[i]) return x[i] < y[i];
   }
   return false;
+}
+
+
+/// صف في تحليلات المزوّد (صاحب مركبة أو مسار).
+class InsightRow {
+  final String label, currency;
+  final int trips;
+  final double company, owner, margin;
+  const InsightRow({required this.label, required this.currency, required this.trips, required this.company, required this.owner, required this.margin});
+  factory InsightRow.fromJson(Map<String, dynamic> j) => InsightRow(
+        label: _s(j['label']),
+        currency: _s(j['currency']),
+        trips: _n(j['trips']).toInt(),
+        company: _n(j['company']).toDouble(),
+        owner: _n(j['owner']).toDouble(),
+        margin: _n(j['margin']).toDouble(),
+      );
+}
+
+class Insights {
+  final String from, to;
+  final List<InsightRow> byOwner, byRoute;
+  final Map<String, InsightRow> totals; // بالعملة
+  final int lossTrips;
+  const Insights({required this.from, required this.to, required this.byOwner, required this.byRoute, required this.totals, required this.lossTrips});
+  factory Insights.fromJson(Map<String, dynamic> j) {
+    final i = _m(j['insights']);
+    List<InsightRow> rows(dynamic l) => _l(l).map((e) => InsightRow.fromJson(_m(e))).toList();
+    final totals = <String, InsightRow>{};
+    _m(i['totals']).forEach((cur, v) => totals[cur] = InsightRow.fromJson({..._m(v), 'label': 'الإجمالي', 'currency': cur}));
+    return Insights(from: _s(i['from']), to: _s(i['to']), byOwner: rows(i['by_owner']), byRoute: rows(i['by_route']), totals: totals, lossTrips: _n(i['loss_trips']).toInt());
+  }
+}
+
+/// لقطة شهرية ثابتة لرصيد طرف مع طرف مقابل.
+class Closing {
+  final String month, party, currency;
+  final double opening, inn, out, closing;
+  const Closing({required this.month, required this.party, required this.currency, required this.opening, required this.inn, required this.out, required this.closing});
+  factory Closing.fromJson(Map<String, dynamic> j) => Closing(
+        month: _s(j['month']),
+        party: _s(j['party']),
+        currency: _s(j['currency']),
+        opening: _n(j['opening']).toDouble(),
+        inn: _n(j['in']).toDouble(),
+        out: _n(j['out']).toDouble(),
+        closing: _n(j['closing']).toDouble(),
+      );
 }

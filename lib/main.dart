@@ -1,8 +1,11 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'app_settings.dart';
 import 'config.dart';
+import 'errors.dart';
 import 'lock.dart';
 import 'partner_models.dart';
 import 'screens/login_screen.dart';
@@ -12,13 +15,22 @@ import 'theme.dart';
 import 'widgets/common.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('ar');
-  final session = Session();
-  final settings = AppSettings();
-  await settings.load();
-  await session.load();
-  runApp(DarbApp(session: session, settings: settings));
+  await runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    FlutterError.onError = (d) {
+      FlutterError.presentError(d);
+      if (!kDebugMode) ErrorReporter.report(d.exception, d.stack);
+    };
+    await initializeDateFormatting('ar');
+    final session = Session();
+    final settings = AppSettings();
+    await settings.load();
+    await session.load();
+    ErrorReporter.server = session.server;
+    runApp(DarbApp(session: session, settings: settings));
+  }, (e, st) {
+    if (!kDebugMode) ErrorReporter.report(e, st);
+  });
 }
 
 class DarbApp extends StatelessWidget {

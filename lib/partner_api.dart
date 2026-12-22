@@ -138,8 +138,8 @@ class PartnerApi {
     return d is Map ? Deal.fromJson(Map<String, dynamic>.from(d)) : null;
   }
 
-  Future<Deal?> offer(int departureId, {required int ownerId, required String mode, required double price, String note = ''}) async {
-    final j = await call('POST', '/trips/$departureId/offer', body: {'owner_id': ownerId, 'mode': mode, 'price': price, 'note': note});
+  Future<Deal?> offer(int departureId, {required int ownerId, required String mode, required double price, String note = '', int respondHours = 0}) async {
+    final j = await call('POST', '/trips/$departureId/offer', body: {'owner_id': ownerId, 'mode': mode, 'price': price, 'note': note, if (respondHours > 0) 'respond_hours': respondHours});
     final d = j['deal'];
     return d is Map ? Deal.fromJson(Map<String, dynamic>.from(d)) : null;
   }
@@ -184,4 +184,12 @@ class PartnerApi {
   Future<void> captainCreate(String name, String phone, String password) => call('POST', '/captains', body: {'name': name, 'phone': phone, 'password': password});
   Future<void> captainActive(int id, bool on) => call('POST', '/captains/$id/active', body: {'active': on});
   Future<void> captainPassword(int id, String password) => call('POST', '/captains/$id/password', body: {'password': password});
+
+  // ---- إشعارات الجهاز والتحليلات والإغلاق الشهري
+  Future<void> pushRegister(String token) => call('POST', '/push/register', body: {'token': token, 'platform': 'android'});
+  Future<void> pushUnregister(String token) => call('POST', '/push/unregister', body: {'token': token});
+
+  Future<Insights> insights({required String from, required String to}) async => Insights.fromJson(await call('GET', '/insights', query: {'from': from, 'to': to}));
+
+  Future<List<Closing>> closings() async => ((await call('GET', '/closings'))['closings'] as List? ?? const []).map((e) => Closing.fromJson(Map<String, dynamic>.from(e as Map))).toList();
 }

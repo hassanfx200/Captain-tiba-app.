@@ -7,6 +7,7 @@ import '../partner_models.dart';
 import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'closings_screen.dart';
 import 'statement_screen.dart';
 import 'stats_screen.dart';
 
@@ -179,6 +180,12 @@ class _FinanceTabState extends State<FinanceTab> {
         if (s.isProvider) ..._providerParties(f),
         if (s.isOwner) ..._ownerParties(f),
         OutlinedButton.icon(icon: const Icon(Icons.receipt_long_rounded), label: const Text('كشف الحساب الكامل'), onPressed: () => _statement('كشف الحساب')),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.event_available_rounded),
+          label: const Text('الإغلاق الشهري'),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ClosingsScreen(session: s))),
+        ),
         if (s.isDriver) ...[
           const SizedBox(height: 10),
           OutlinedButton.icon(

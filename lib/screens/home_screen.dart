@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           if (s.queue.length > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-              child: Notice(Icons.cloud_upload_rounded, 'بانتظار الإرسال: ${s.queue.length} إجراء. سيُرسل عند عودة الإنترنت.', Brand.warn,
+              child: Notice(Icons.cloud_upload_rounded, 'بانتظار الإرسال (${s.queue.length}): ${s.queue.labels.take(3).join('، ')}${s.queue.length > 3 ? '…' : ''}. سيُرسل عند عودة الإنترنت.', Brand.warn,
                   action: TextButton(onPressed: () => _load(silent: true), child: const Text('أرسل الآن'))),
             ),
           if (_data?.cached == true)

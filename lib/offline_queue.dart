@@ -34,6 +34,8 @@ class OfflineQueue extends ChangeNotifier {
   final List<String> failures = []; // رفضها الخادم نهائيًا (مثلًا ألغيت الرحلة)
 
   int get length => _items.length;
+  /// وصف موجز لما ينتظر الإرسال (للعرض في الشاشة الرئيسية)
+  List<String> get labels => _items.map((e) => e.label).toList();
   bool hasFor(int tripId) => _items.any((e) => e.tripId == tripId);
   List<QueuedAction> forTrip(int id) => _items.where((e) => e.tripId == id).toList();
 
