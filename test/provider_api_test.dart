@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:abraj_driver/api.dart' show ApiError;
-import 'package:abraj_driver/provider/provider_api.dart';
+import 'package:partner/api.dart' show ApiError;
+import 'package:partner/provider/provider_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

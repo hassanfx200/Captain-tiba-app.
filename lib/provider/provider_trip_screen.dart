@@ -3,6 +3,7 @@ import '../api.dart' show ApiError;
 import '../format.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'deal_section.dart';
 import 'provider_api.dart';
 import 'provider_state.dart';
 import 'provider_trips_tab.dart' show moneyOf;
@@ -206,6 +207,11 @@ class _ProviderTripScreenState extends State<ProviderTripScreen> {
                 ),
               ],
             ]),
+            const SizedBox(height: 12),
+            DealSection(session: widget.st.session, departureId: t.id, canOffer: t.canAssign, onChanged: () async {
+              await _reload();
+              await widget.st.afterAction();
+            }),
             const SizedBox(height: 12),
             Section('الركاب (${t.passengers.fold<int>(0, (a, p) => a + p.pax)})', [
               if (t.passengers.isEmpty) Text('لا حجوزات مؤكدة حتى الآن.', style: TextStyle(color: context.muted)),

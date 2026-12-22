@@ -31,6 +31,7 @@ class Trip {
   final CashNote? cash;
   final bool shared, canStart, canComplete, canCash, sharingLocation;
   final bool acked, boarded, ontheway, arrived;
+  final int? departureId; // رحلة مجدولة مشتركة: يجمع ركابها معًا
 
   Trip._(this.raw, {
     required this.id, required this.ref, required this.status, required this.statusLabel,
@@ -39,7 +40,7 @@ class Trip {
     required this.passenger, required this.phone, required this.notes, required this.vehicle,
     required this.pax, required this.bags, required this.collect, required this.cash,
     required this.shared, required this.canStart, required this.canComplete, required this.canCash,
-    required this.sharingLocation, required this.acked, required this.boarded, required this.ontheway, required this.arrived,
+    required this.sharingLocation, required this.acked, required this.boarded, required this.ontheway, required this.arrived, required this.departureId,
   });
 
   static String _s(dynamic v) => v == null ? '' : '$v';
@@ -61,6 +62,7 @@ class Trip {
       shared: j['shared'] == true, canStart: j['can_start'] == true, canComplete: j['can_complete'] == true,
       canCash: j['can_cash'] == true, sharingLocation: j['sharing_location'] == true,
       acked: j['acked'] == true, boarded: j['boarded'] == true, ontheway: j['ontheway'] == true, arrived: j['arrived'] == true,
+      departureId: j['departure_id'] == null ? null : (j['departure_id'] as num).toInt(),
     );
   }
 

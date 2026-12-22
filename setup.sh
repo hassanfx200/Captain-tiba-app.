@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 command -v flutter >/dev/null || { echo "Flutter غير مثبّت. ثبّته من https://docs.flutter.dev/get-started/install"; exit 1; }
 if [ ! -d android ]; then
-  flutter create --org iq.travora --project-name abraj_driver --platforms android .
+  flutter create --org iq.darb --project-name partner --platforms android .
 fi
 cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
 # flutter_secure_storage يحتاج minSdk 23 على الأقل

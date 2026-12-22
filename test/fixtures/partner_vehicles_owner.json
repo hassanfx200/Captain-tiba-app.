@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "vehicles": [
+  {
+   "id": 68,
+   "plate_no": "OWA1B417",
+   "model": "كامري",
+   "color": "أبيض",
+   "seats": 4,
+   "vehicle_class": "sedan",
+   "active": true,
+   "license_expiry": null,
+   "insurance_expiry": null,
+   "inspection_expiry": null
+  }
+ ]
+}

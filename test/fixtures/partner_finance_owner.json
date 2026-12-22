@@ -1,0 +1,108 @@
+{
+ "ok": true,
+ "role": "owner",
+ "balances": {
+  "IQD": {
+   "balance": 58000,
+   "credit": 120000,
+   "debit": 62000
+  }
+ },
+ "pending": {
+  "to_confirm": [],
+  "awaiting": []
+ },
+ "payments": [
+  {
+   "id": 17,
+   "amount": 50000,
+   "currency": "IQD",
+   "method": "transfer",
+   "note": "دفعة أولى",
+   "status": "confirmed",
+   "reply_note": "",
+   "at": "2026-12-22 21:13:47",
+   "decided_at": "2026-12-22 21:13:47",
+   "party": "P137 أ A1B417",
+   "party_type": "provider",
+   "party_id": 128,
+   "incoming": true
+  }
+ ],
+ "captains": [
+  {
+   "id": 132,
+   "name": "كابتن صاحب المركبة",
+   "phone": "7743991111",
+   "active": true,
+   "self": false,
+   "balances": {
+    "IQD": {
+     "balance": -12000,
+     "credit": 0,
+     "debit": 12000
+    }
+   }
+  }
+ ],
+ "series": {
+  "IQD": [
+   {
+    "date": "2026-12-09",
+    "value": 0
+   },
+   {
+    "date": "2026-12-10",
+    "value": 0
+   },
+   {
+    "date": "2026-12-11",
+    "value": 0
+   },
+   {
+    "date": "2026-12-12",
+    "value": 0
+   },
+   {
+    "date": "2026-12-13",
+    "value": 0
+   },
+   {
+    "date": "2026-12-14",
+    "value": 0
+   },
+   {
+    "date": "2026-12-15",
+    "value": 0
+   },
+   {
+    "date": "2026-12-16",
+    "value": 0
+   },
+   {
+    "date": "2026-12-17",
+    "value": 0
+   },
+   {
+    "date": "2026-12-18",
+    "value": 0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 0
+   },
+   {
+    "date": "2026-12-20",
+    "value": 0
+   },
+   {
+    "date": "2026-12-21",
+    "value": 0
+   },
+   {
+    "date": "2026-12-22",
+    "value": 108000
+   }
+  ]
+ }
+}

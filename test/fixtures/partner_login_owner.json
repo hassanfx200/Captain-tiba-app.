@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "token": "b2825582b32d19ff2fd85077d9d170711fcdd491cc7b56bc2462ee02a8dc3fb3",
+ "role": "owner",
+ "owner": {
+  "id": 11,
+  "name": "صاحب مركبة 1",
+  "phone": "7733991111",
+  "carrier_id": 128,
+  "carrier": "P137 أ A1B417",
+  "driver_id": 130
+ },
+ "driver_token": "3d8c853bb45bbee5c212080230bbd6085af359d34695314baa812cbd672764b3"
+}

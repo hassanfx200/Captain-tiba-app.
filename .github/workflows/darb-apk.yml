@@ -1,7 +1,7 @@
-# يبني ملف APK للتجربة تلقائياً مع كل تعديل، أو يدوياً: Actions ← بناء APK تطبيق الكابتن ← Run workflow.
+# يبني ملف APK للتجربة تلقائياً مع كل تعديل، أو يدوياً: Actions ← بناء APK تطبيق دَرْب ← Run workflow.
 # الناتج: يُرفق كـ Artifact، ويُنشر في Releases للتنزيل من الهاتف مباشرة.
 # الـAPK موقّع بمفتاح تجريبي ثابت (ci/debug.keystore) للتجربة فقط، وليس للنشر على Google Play.
-name: بناء APK تطبيق الكابتن
+name: بناء APK تطبيق دَرْب
 
 on:
   push:
@@ -41,12 +41,13 @@ jobs:
           if errs:
               msg='%0A'.join(e.replace('%','%25').replace('\r','') for e in errs[:45])
               print('::error title=flutter analyze errors::'+msg)
+              raise SystemExit(1)
           PY
 
-      - name: اختبارات المزوّد (ردود حقيقية من الخادم)
+      - name: اختبارات واجهات الشريك (ردود حقيقية من الخادم)
         run: |
           set +e
-          flutter test test/provider_api_test.dart > tests.txt 2>&1
+          flutter test > tests.txt 2>&1
           code=$?
           tail -60 tests.txt
           if [ $code -ne 0 ]; then
@@ -84,22 +85,22 @@ jobs:
       - name: تسمية الملفات
         run: |
           ls -l build/app/outputs/flutter-apk/
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk abraj-driver-trial-${{ github.run_number }}-arm64.apk
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk abraj-driver-trial-${{ github.run_number }}-armv7.apk
-          ls -l abraj-driver-trial-*.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk darb-trial-${{ github.run_number }}-arm64.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk darb-trial-${{ github.run_number }}-armv7.apk
+          ls -l darb-trial-*.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: abraj-driver-apk
-          path: abraj-driver-trial-*.apk
+          name: darb-apk
+          path: darb-trial-*.apk
 
       - name: نشر في Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: driver-trial-${{ github.run_number }}
-          name: تطبيق الكابتن — نسخة تجريبية ${{ github.run_number }}
+          tag_name: darb-trial-${{ github.run_number }}
+          name: دَرْب — نسخة تجريبية ${{ github.run_number }}
           prerelease: true
-          files: abraj-driver-trial-*.apk
+          files: darb-trial-*.apk
           body: |
             نسخة تجريبية (release) موقّعة بمفتاح تجريبي ثابت، للتجربة فقط.
             الهواتف الحديثة (أغلبها): ملف arm64. الهواتف القديمة 32 بت: ملف armv7.

@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "owners": [
+  {
+   "id": 11,
+   "name": "صاحب مركبة 1",
+   "phone": "7733991111",
+   "active": true,
+   "last_login": "2026-12-22 21:13:47",
+   "balances": {
+    "IQD": {
+     "balance": -70000,
+     "credit": 50000,
+     "debit": 120000
+    }
+   },
+   "vehicles": 1,
+   "drivers": 1
+  }
+ ]
+}

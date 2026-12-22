@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "role": "driver",
+ "balances": {
+  "IQD": {
+   "balance": 12000,
+   "credit": 12000,
+   "debit": 0
+  }
+ },
+ "pending": {
+  "to_confirm": [],
+  "awaiting": []
+ },
+ "payments": [],
+ "series": {
+  "IQD": [
+   {
+    "date": "2026-12-09",
+    "value": 0
+   },
+   {
+    "date": "2026-12-10",
+    "value": 0
+   },
+   {
+    "date": "2026-12-11",
+    "value": 0
+   },
+   {
+    "date": "2026-12-12",
+    "value": 0
+   },
+   {
+    "date": "2026-12-13",
+    "value": 0
+   },
+   {
+    "date": "2026-12-14",
+    "value": 0
+   },
+   {
+    "date": "2026-12-15",
+    "value": 0
+   },
+   {
+    "date": "2026-12-16",
+    "value": 0
+   },
+   {
+    "date": "2026-12-17",
+    "value": 0
+   },
+   {
+    "date": "2026-12-18",
+    "value": 0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 0
+   },
+   {
+    "date": "2026-12-20",
+    "value": 0
+   },
+   {
+    "date": "2026-12-21",
+    "value": 0
+   },
+   {
+    "date": "2026-12-22",
+    "value": 12000
+   }
+  ]
+ }
+}

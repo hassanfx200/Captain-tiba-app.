@@ -91,6 +91,12 @@ class Api {
     return BoardResult(j['already'] == true, _trip(j));
   }
 
+  /// صعود يدوي بديل عن مسح التذكرة (يُسجَّل لدى الخادم بعبارة «يدويًا»)
+  Future<BoardResult> boardManual(int id) async {
+    final j = await _call('POST', '/trips/$id/board-manual', {});
+    return BoardResult(j['already'] == true, _trip(j));
+  }
+
   Future<Stats> stats() async => Stats.fromJson(await _call('GET', '/stats'));
 
   /// استغاثة: تصل الإدارة فورًا مع الموقع إن توفّر. تعيد true إن كانت مكررة خلال 10 دقائق.

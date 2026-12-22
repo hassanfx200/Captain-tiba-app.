@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "app": "partner",
+ "version": "1.37.0",
+ "min_app_version": "1.0.0",
+ "maintenance": false,
+ "maintenance_message": "",
+ "company": "أبراج طيبة لنقل المسافرين",
+ "support_phone": "",
+ "support_email": "info@abrajtiba.test",
+ "support_whatsapp": "",
+ "urls": {
+  "privacy": "http://127.0.0.1:8080/privacy",
+  "terms": "http://127.0.0.1:8080/terms",
+  "support": "http://127.0.0.1:8080/support",
+  "faq": "http://127.0.0.1:8080/faq",
+  "deletion": "http://127.0.0.1:8080/account-deletion"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "captains": [
+  {
+   "id": 130,
+   "name": "صاحب مركبة 1",
+   "phone": "7733991111",
+   "active": true,
+   "self": true
+  },
+  {
+   "id": 132,
+   "name": "كابتن صاحب المركبة",
+   "phone": "7743991111",
+   "active": true,
+   "self": false
+  }
+ ]
+}

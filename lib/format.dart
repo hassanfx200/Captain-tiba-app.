@@ -36,3 +36,17 @@ Future<bool> whatsapp(String p, [String? text]) => launchUrl(
 Future<bool> openMaps(String query) => launchUrl(
     Uri.parse('https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(query)}'),
     mode: LaunchMode.externalApplication);
+
+/// مبلغ بعملته: د.ع للدينار و$ للدولار، مع فواصل آلاف.
+String moneyAmt(num v, String cur) {
+  final n = NumberFormat('#,##0.##', 'en').format(v);
+  return '$n ${cur == 'IQD' || cur.isEmpty ? 'د.ع' : (cur == 'USD' ? r'$' : cur)}';
+}
+
+/// «2026-12-22» ← «22 ديسمبر». إن تعذّر القراءة يعيد النص كما هو.
+String dayLabel(String iso) {
+  final d = DateTime.tryParse(iso);
+  return d == null ? iso : DateFormat('d MMMM', 'ar').format(d);
+}
+
+String dayKey(DateTime d) => DateFormat('yyyy-MM-dd', 'en').format(d);

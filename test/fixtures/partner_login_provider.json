@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "role": "provider",
+ "token": "530a308e51392d4d22bd1391cdc4686f9ca6e6b5aeea9263108f5f6bf7d0f449",
+ "provider": {
+  "id": 44,
+  "carrier_id": 128,
+  "name": "مزود أ",
+  "phone": "7713991111",
+  "carrier": "P137 أ A1B417"
+ }
+}

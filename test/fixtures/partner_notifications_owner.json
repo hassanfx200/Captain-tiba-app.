@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "unread": 2,
+ "items": [
+  {
+   "id": 65,
+   "kind": "payment_pending",
+   "title": "دفعة بانتظار تأكيدك",
+   "body": "50,000 IQD — أكّد الاستلام من حسابك المالي",
+   "ref_type": "payment",
+   "ref_id": 17,
+   "read": false,
+   "at": "2026-12-22 21:13:47"
+  },
+  {
+   "id": 61,
+   "kind": "deal_offer",
+   "title": "عرض رحلة جديد",
+   "body": "سعر 40,000 IQD للمقعد",
+   "ref_type": "deal",
+   "ref_id": 14,
+   "read": false,
+   "at": "2026-12-22 21:13:47"
+  }
+ ]
+}

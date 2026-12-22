@@ -1,0 +1,113 @@
+{
+ "ok": true,
+ "role": "provider",
+ "balances": {
+  "IQD": {
+   "balance": -70000,
+   "credit": 50000,
+   "debit": 120000
+  }
+ },
+ "pending": {
+  "to_confirm": [],
+  "awaiting": []
+ },
+ "payments": [
+  {
+   "id": 17,
+   "amount": 50000,
+   "currency": "IQD",
+   "method": "transfer",
+   "note": "دفعة أولى",
+   "status": "confirmed",
+   "reply_note": "",
+   "at": "2026-12-22 21:13:47",
+   "decided_at": "2026-12-22 21:13:47",
+   "party": "صاحب مركبة 1",
+   "party_type": "owner",
+   "party_id": 11,
+   "incoming": false
+  }
+ ],
+ "partners": [
+  {
+   "id": 11,
+   "name": "صاحب مركبة 1",
+   "phone": "7733991111",
+   "active": true,
+   "last_login": "2026-12-22 21:13:47",
+   "balances": {
+    "IQD": {
+     "balance": -70000,
+     "credit": 50000,
+     "debit": 120000
+    }
+   },
+   "vehicles": 1,
+   "drivers": 1
+  }
+ ],
+ "company": {
+  "due": null
+ },
+ "series": {
+  "IQD": [
+   {
+    "date": "2026-12-09",
+    "value": 0
+   },
+   {
+    "date": "2026-12-10",
+    "value": 0
+   },
+   {
+    "date": "2026-12-11",
+    "value": 0
+   },
+   {
+    "date": "2026-12-12",
+    "value": 0
+   },
+   {
+    "date": "2026-12-13",
+    "value": 0
+   },
+   {
+    "date": "2026-12-14",
+    "value": 0
+   },
+   {
+    "date": "2026-12-15",
+    "value": 0
+   },
+   {
+    "date": "2026-12-16",
+    "value": 0
+   },
+   {
+    "date": "2026-12-17",
+    "value": 0
+   },
+   {
+    "date": "2026-12-18",
+    "value": 0
+   },
+   {
+    "date": "2026-12-19",
+    "value": 0
+   },
+   {
+    "date": "2026-12-20",
+    "value": 0
+   },
+   {
+    "date": "2026-12-21",
+    "value": 0
+   },
+   {
+    "date": "2026-12-22",
+    "value": -120000
+   }
+  ]
+ }
+}

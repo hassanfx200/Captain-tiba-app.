@@ -10,6 +10,7 @@ import '../offline_queue.dart';
 import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/trip_stepper.dart';
 import 'scan_screen.dart';
 
 class TripScreen extends StatefulWidget {
@@ -74,8 +75,9 @@ class _TripScreenState extends State<TripScreen> {
     }
   }
 
-  void _syncLocation() {
+  Future<void> _syncLocation() async {
     if (t.status == 'in_progress') {
+      if (!await locationDisclosure(context)) return;
       _loc.start(t.id);
     } else {
       _loc.stop();
@@ -209,6 +211,22 @@ class _TripScreenState extends State<TripScreen> {
     }
   }
 
+  /// صعود يدوي حين يتعذّر المسح. يحتاج اتصالًا ولا يُؤجَّل في الطابور، ويسجّله الخادم «يدويًا».
+  Future<void> _boardManual() async {
+    if (!await confirm(context, 'تأكيد الصعود يدويًا', 'هل صعد ${t.passenger} فعلًا؟ يُسجَّل التأكيد اليدوي في سجل الرحلة.', 'نعم، صعد')) return;
+    setState(() => _busy = true);
+    try {
+      final r = await s.api.boardManual(t.id);
+      if (!mounted) return;
+      setState(() => t = r.trip);
+      toast(context, r.already ? 'كان مسجَّلًا صاعدًا من قبل.' : 'سُجّل صعود المسافر.');
+    } on ApiError catch (e) {
+      if (mounted) toast(context, e.network ? 'لا يوجد اتصال. أعد المحاولة عند عودة الإنترنت.' : e.message, bad: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _scan() async {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ScanScreen(session: s)));
     _refresh();
@@ -218,7 +236,12 @@ class _TripScreenState extends State<TripScreen> {
   Widget build(BuildContext context) {
     final pending = s.queue.forTrip(t.id);
     return Scaffold(
-      appBar: AppBar(title: Text(t.ref.isEmpty ? 'تفاصيل الرحلة' : t.ref, textDirection: TextDirection.ltr)),
+      appBar: AppBar(
+        title: Text(t.ref.isEmpty ? 'تفاصيل الرحلة' : t.ref, textDirection: TextDirection.ltr),
+        actions: [
+          if (t.status == 'assigned' || t.status == 'in_progress') IconButton(tooltip: 'استغاثة', icon: const Icon(Icons.sos_rounded, color: Brand.bad, size: 30), onPressed: _sos),
+        ],
+      ),
       bottomNavigationBar: _bar(),
       body: RefreshIndicator(
         onRefresh: _refresh,
@@ -228,6 +251,8 @@ class _TripScreenState extends State<TripScreen> {
             const SizedBox(height: 12),
           ],
           _header(),
+          const SizedBox(height: 12),
+          TripStepper(t),
           const SizedBox(height: 12),
           if (t.status == 'assigned') ...[_ackRow(), const SizedBox(height: 12)],
           _route(),
@@ -244,7 +269,7 @@ class _TripScreenState extends State<TripScreen> {
 
   Widget _header() => Container(
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(color: Brand.navy, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(gradient: Brand.heroGradient, borderRadius: BorderRadius.circular(22)),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -339,6 +364,8 @@ class _TripScreenState extends State<TripScreen> {
         if (!t.boarded && (t.status == 'assigned' || t.status == 'in_progress')) ...[
           const SizedBox(height: 10),
           OutlinedButton.icon(icon: const Icon(Icons.qr_code_scanner_rounded), label: const Text('مسح تذكرة المسافر'), onPressed: _scan),
+          const SizedBox(height: 8),
+          TextButton.icon(icon: const Icon(Icons.how_to_reg_rounded), label: const Text('تأكيد الصعود يدويًا (إن تعذّر المسح)'), onPressed: _busy ? null : _boardManual),
         ],
         if (t.status == 'assigned' || t.status == 'in_progress') ...[
           const SizedBox(height: 10),

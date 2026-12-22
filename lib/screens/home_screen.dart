@@ -10,14 +10,14 @@ import '../session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'scan_screen.dart';
-import 'settings_screen.dart';
-import 'stats_screen.dart';
+import 'departure_screen.dart';
 import 'trip_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final Session session;
   final AppSettings settings;
-  const HomeScreen({super.key, required this.session, required this.settings});
+  final Widget? banner; // لصاحب المركبة: تنبيه العروض المنتظرة
+  const HomeScreen({super.key, required this.session, required this.settings, this.banner});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -109,32 +109,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('رحلاتي', style: TextStyle(fontWeight: FontWeight.w800)),
+          title: const Text('رحلاتي'),
           actions: [
             IconButton(
               tooltip: 'مسح تذكرة',
               icon: const Icon(Icons.qr_code_scanner_rounded),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ScanScreen(session: s))).then((_) => _load(silent: true)),
             ),
-            IconButton(
-              tooltip: 'أرباحي',
-              icon: const Icon(Icons.insights_rounded),
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => StatsScreen(session: s))),
-            ),
-            IconButton(
-              tooltip: 'الإعدادات',
-              icon: const Icon(Icons.settings_rounded),
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SettingsScreen(session: s, settings: widget.settings))),
-            ),
           ],
           bottom: TabBar(
-            labelColor: Colors.white,
-            unselectedLabelColor: const Color(0xAAFFFFFF),
+            labelColor: context.strong,
+            unselectedLabelColor: context.muted,
             indicatorColor: Brand.gold,
             tabs: [Tab(text: 'الحالية${_data == null ? '' : ' (${_data!.active.length})'}'), const Tab(text: 'المنتهية')],
           ),
         ),
         body: Column(children: [
+          if (widget.banner != null) Padding(padding: const EdgeInsets.fromLTRB(14, 10, 14, 0), child: widget.banner),
           if (s.queue.length > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
@@ -153,29 +144,71 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget _body() {
-    if (_loading && _data == null) return const Center(child: CircularProgressIndicator());
-    if (_error != null && _data == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.cloud_off_rounded, size: 52, color: context.muted),
-            const SizedBox(height: 12),
-            Text(_error!, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(160, 48)), onPressed: _load, child: const Text('إعادة المحاولة')),
-          ]),
-        ),
-      );
-    }
-    if (_data == null) return const Center(child: CircularProgressIndicator());
+    if (_loading && _data == null) return const SkeletonList();
+    if (_error != null && _data == null) return ErrorRetry(message: _error!, onRetry: _load);
+    if (_data == null) return const SkeletonList();
     return TabBarView(children: [
       _list(_data!.active, const EmptyState(icon: Icons.event_available_rounded, title: 'لا رحلات حالية', hint: 'ستظهر هنا الرحلات التي تخصّصها لك الإدارة.')),
       _list(_data!.done, const EmptyState(icon: Icons.history_rounded, title: 'لا رحلات منتهية', hint: 'تظهر رحلات آخر 7 أيام.')),
     ]);
   }
 
-  Widget _list(List<Trip> items, Widget empty) {
+  /// الحجوزات المشتركة لرحلة مجدولة واحدة تُجمع في بطاقة واحدة؛ المفردة تبقى كما هي.
+  List<Object> _grouped(List<Trip> items) {
+    final out = <Object>[];
+    final seen = <int>{};
+    for (final t in items) {
+      final d = t.departureId;
+      if (d == null) {
+        out.add(t);
+      } else if (seen.add(d)) {
+        out.add(items.where((x) => x.departureId == d).toList());
+      }
+    }
+    return out;
+  }
+
+  Future<void> _openGroup(List<Trip> g) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => DepartureScreen(session: s, departureId: g.first.departureId!, initial: g)));
+    _load(silent: true);
+  }
+
+  Widget _groupCard(List<Trip> g) {
+    final first = g.first;
+    final pax = g.fold<int>(0, (a, t) => a + t.pax);
+    final boarded = g.where((t) => t.boarded).fold<int>(0, (a, t) => a + t.pax);
+    final live = g.any((t) => t.status == 'in_progress');
+    return Material(
+      color: context.card,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: () => _openGroup(g),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), border: Border.all(color: live ? Brand.ok : Brand.gold, width: 2), boxShadow: context.shadow),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(child: Text(whenLabel(first.pickupAt), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: context.strong))),
+              StatusPill(first.status, live ? 'قيد التنفيذ' : first.statusLabel),
+            ]),
+            const SizedBox(height: 10),
+            Text('${first.from} ← ${first.to}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 10),
+            Row(children: [
+              Icon(Icons.groups_rounded, size: 20, color: context.muted),
+              const SizedBox(width: 6),
+              Expanded(child: Text('${g.length} حجز · $pax راكب · صعد $boarded', style: TextStyle(color: context.ink, fontWeight: FontWeight.w600))),
+              Icon(Icons.chevron_left_rounded, color: context.muted),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _list(List<Trip> raw, Widget empty) {
+    final items = _grouped(raw);
     return RefreshIndicator(
       onRefresh: _load,
       child: items.isEmpty
@@ -184,7 +217,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               padding: const EdgeInsets.all(14),
               itemCount: items.length,
               separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (_, i) => _card(items[i]),
+              itemBuilder: (_, i) => items[i] is Trip ? _card(items[i] as Trip) : _groupCard(items[i] as List<Trip>),
             ),
     );
   }

@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "trip": {
+  "id": 1401,
+  "from": "بغداد",
+  "to": "البصرة",
+  "depart_at": "2026-12-24T03:13:00+03:00",
+  "seats_total": 4,
+  "seats_sold": 3,
+  "status": "departed",
+  "provider_status": "accepted",
+  "note": "",
+  "driver": {
+   "id": 132,
+   "name": "كابتن صاحب المركبة",
+   "phone": "7743991111"
+  },
+  "vehicle": {
+   "id": 68,
+   "plate": "OWA1B417",
+   "model": "كامري",
+   "color": "أبيض"
+  },
+  "can_respond": false,
+  "can_assign": false,
+  "passengers": [
+   {
+    "name": "مسافر",
+    "phone": "07503992000",
+    "pax": 2,
+    "bags": 0,
+    "status": "assigned"
+   },
+   {
+    "name": "مسافر",
+    "phone": "07503991000",
+    "pax": 1,
+    "bags": 0,
+    "status": "assigned"
+   }
+  ],
+  "cost": {
+   "amount": 90000,
+   "currency": "IQD",
+   "estimate": true
+  }
+ },
+ "deal": {
+  "id": 14,
+  "departure_id": 1401,
+  "status": "accepted",
+  "mode": "per_seat",
+  "price": 40000,
+  "currency": "IQD",
+  "note": "رحلة الصباح",
+  "reply_note": "",
+  "from": "بغداد",
+  "to": "البصرة",
+  "depart_at": "2026-12-24T03:13:00+03:00",
+  "seats_sold": 3,
+  "seats_total": 4,
+  "trip_status": "departed",
+  "owner_id": 11,
+  "owner_name": "صاحب مركبة 1",
+  "owner_amount": 120000,
+  "accrued": true,
+  "driver_id": 132,
+  "driver_name": "كابتن صاحب المركبة",
+  "driver_fee": 12000,
+  "can_respond": false,
+  "can_cancel": false,
+  "can_assign": false,
+  "company": {
+   "amount": 90000,
+   "margin": -30000,
+   "estimate": true
+  }
+ }
+}
