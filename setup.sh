@@ -8,6 +8,7 @@ if [ ! -d android ]; then
 fi
 rm -f test/widget_test.dart # اختبار افتراضي يولّده flutter create ولا يخص التطبيق
 cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+cp -r android_overlay/res/. android/app/src/main/res/
 # flutter_secure_storage يحتاج minSdk 23 على الأقل
 for f in android/app/build.gradle android/app/build.gradle.kts; do
   [ -f "$f" ] || continue

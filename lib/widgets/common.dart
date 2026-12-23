@@ -106,48 +106,16 @@ class Notice extends StatelessWidget {
 }
 
 
-/// علامة «دَرْب»: طريق ذهبي منحنٍ بخط وسطي متقطع على مربع كحلي. مرسومة بالشيفرة فلا تحتاج ملف صورة.
+/// شعار «درب» الرسمي (assets/logo.png).
 class DarbMark extends StatelessWidget {
   final double size;
   const DarbMark({super.key, this.size = 72});
   @override
-  Widget build(BuildContext context) => SizedBox(width: size, height: size, child: CustomPaint(painter: _MarkPainter()));
-}
-
-class _MarkPainter extends CustomPainter {
-  @override
-  void paint(Canvas c, Size s) {
-    final r = RRect.fromRectAndRadius(Offset.zero & s, Radius.circular(s.width * .26));
-    c.drawRRect(r, Paint()..shader = Brand.heroGradient.createShader(Offset.zero & s));
-    final road = Path()
-      ..moveTo(s.width * .24, s.height * .84)
-      ..cubicTo(s.width * .24, s.height * .52, s.width * .76, s.height * .62, s.width * .76, s.height * .22);
-    c.drawPath(
-      road,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = s.width * .17
-        ..shader = Brand.ctaGradient.createShader(Offset.zero & s),
-    );
-    final dash = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = s.width * .03
-      ..color = Brand.navyDeep;
-    for (final m in road.computeMetrics()) {
-      var d = m.length * .12;
-      while (d < m.length * .9) {
-        final a = m.getTangentForOffset(d);
-        final b = m.getTangentForOffset(math.min(d + m.length * .05, m.length));
-        if (a != null && b != null) c.drawLine(a.position, b.position, dash);
-        d += m.length * .12;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  Widget build(BuildContext context) => SizedBox(
+        width: size,
+        height: size,
+        child: ClipRRect(borderRadius: BorderRadius.circular(size * .2), child: Image.asset('assets/logo.png', fit: BoxFit.contain)),
+      );
 }
 
 /// مستطيل رمادي نابض أثناء التحميل (بديل الدائرة الدوّارة).

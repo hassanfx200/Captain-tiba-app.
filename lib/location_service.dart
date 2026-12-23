@@ -44,7 +44,7 @@ class LocationService {
       distanceFilter: 15,
       intervalDuration: const Duration(seconds: 10),
       foregroundNotificationConfig: const ForegroundNotificationConfig(
-        notificationTitle: 'أبراج طيبة — رحلة جارية',
+        notificationTitle: 'درب — رحلة جارية',
         notificationText: 'يُشارك موقعك مع المسافر حتى تُنهي الرحلة.',
         enableWakeLock: true,
       ),

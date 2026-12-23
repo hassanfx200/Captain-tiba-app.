@@ -93,7 +93,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     if (p == null) {
       setState(() {
         _busy = false;
-        _result = (ok: false, title: 'رمز غير معروف', detail: 'هذا ليس رمز تذكرة من أبراج طيبة.', trip: null);
+        _result = (ok: false, title: 'رمز غير معروف', detail: 'هذا ليس رمز تذكرة من درب.', trip: null);
       });
       return;
     }
