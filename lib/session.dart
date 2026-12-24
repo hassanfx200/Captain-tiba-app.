@@ -51,6 +51,11 @@ class Session extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     var server = prefs.getString('server') ?? AppConfig.defaultServer;
     if (server.replaceAll(RegExp(r'/+$'), '') == AppConfig.legacyServer) server = AppConfig.defaultServer;
+    final host = Uri.tryParse(server)?.host.toLowerCase() ?? '';
+    if (host.isEmpty || AppConfig.retiredHosts.contains(host)) {
+      server = AppConfig.defaultServer;
+      await prefs.remove('server');
+    }
     final tok = await _read('token');
     final dtok = await _read('dtoken');
     final r = prefs.getString('role') ?? '';
