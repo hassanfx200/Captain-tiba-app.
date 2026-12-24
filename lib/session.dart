@@ -49,7 +49,8 @@ class Session extends ChangeNotifier {
 
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final server = prefs.getString('server') ?? AppConfig.defaultServer;
+    var server = prefs.getString('server') ?? AppConfig.defaultServer;
+    if (server.replaceAll(RegExp(r'/+$'), '') == AppConfig.legacyServer) server = AppConfig.defaultServer;
     final tok = await _read('token');
     final dtok = await _read('dtoken');
     final r = prefs.getString('role') ?? '';
