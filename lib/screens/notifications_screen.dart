@@ -8,7 +8,8 @@ import '../widgets/common.dart';
 /// مركز الإشعارات داخل التطبيق: عروض الرحلات وردودها وتعيين الكباتن والدفعات.
 class NotificationsScreen extends StatefulWidget {
   final Session session;
-  const NotificationsScreen({super.key, required this.session});
+  final VoidCallback? onChanged; // يُستدعى بعد «قراءة الكل» ليتحدّث عدّاد التبويب
+  const NotificationsScreen({super.key, required this.session, this.onChanged});
   @override
   State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
@@ -47,6 +48,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     try {
       await widget.session.partner.markRead();
       await _load();
+      widget.onChanged?.call();
     } on ApiError catch (e) {
       if (mounted) toast(context, e.message, bad: true);
     }

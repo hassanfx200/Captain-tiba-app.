@@ -16,6 +16,7 @@ import 'airport_tab.dart';
 import 'finance_tab.dart';
 import 'home_screen.dart';
 import 'network_tab.dart';
+import 'notifications_screen.dart';
 import 'owner_deals_tab.dart';
 import 'scan_screen.dart';
 
@@ -31,6 +32,7 @@ class RoleShell extends StatefulWidget {
 class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
   int _tab = 0;
   int _unread = 0;
+  int _noticeTick = 0; // يزداد عند فتح تبويب الإشعارات فتُعاد الشاشة وتجلب الجديد
   int _offers = 0;
   bool _polled = false;
   final _opened = <int>{0};
@@ -86,6 +88,13 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
     } catch (_) {}
   }
 
+  ({String label, IconData icon, Widget Function() build, int badge}) _noticeTab() => (
+        label: 'الإشعارات',
+        icon: Icons.notifications_rounded,
+        badge: _unread,
+        build: () => KeyedSubtree(key: ValueKey('notices$_noticeTick'), child: NotificationsScreen(session: s, onChanged: _poll)),
+      );
+
   List<({String label, IconData icon, Widget Function() build, int badge})> _tabs() {
     if (s.isProvider) {
       final pst = _pst!;
@@ -93,6 +102,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
         (label: 'الرحلات', icon: Icons.route_rounded, badge: pst.home?.pending ?? pst.trips?.requests.length ?? 0, build: () => _ProviderTrips(st: pst)),
         (label: 'الشبكة', icon: Icons.hub_rounded, badge: 0, build: () => NetworkTab(session: s, providerState: pst)),
         (label: 'المالية', icon: Icons.account_balance_wallet_rounded, badge: 0, build: () => _ProviderFinance(session: s, st: pst)),
+        _noticeTab(),
         (label: 'حسابي', icon: Icons.person_rounded, badge: _unread, build: () => AccountTab(session: s, settings: widget.settings, unread: _unread)),
       ];
     }
@@ -105,6 +115,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
         if (s.hasAirport) (label: 'المطار', icon: Icons.local_taxi_rounded, badge: 0, build: () => AirportTab(session: s)),
         (label: 'المالية', icon: Icons.account_balance_wallet_rounded, badge: 0, build: () => FinanceTab(session: s)),
         (label: 'الشبكة', icon: Icons.hub_rounded, badge: 0, build: () => NetworkTab(session: s)),
+        _noticeTab(),
         (label: 'حسابي', icon: Icons.person_rounded, badge: _unread, build: () => AccountTab(session: s, settings: widget.settings, unread: _unread)),
       ];
     }
@@ -113,6 +124,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
       (label: 'المسح', icon: Icons.qr_code_scanner_rounded, badge: 0, build: () => ScanScreen(session: s)),
       if (s.hasAirport) (label: 'المطار', icon: Icons.local_taxi_rounded, badge: 0, build: () => AirportTab(session: s)),
       (label: 'الأرباح', icon: Icons.account_balance_wallet_rounded, badge: 0, build: () => FinanceTab(session: s)),
+      _noticeTab(),
       (label: 'حسابي', icon: Icons.person_rounded, badge: _unread, build: () => AccountTab(session: s, settings: widget.settings, unread: _unread)),
     ];
   }
@@ -136,7 +148,8 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
         onDestinationSelected: (i) => setState(() {
           _tab = i;
           _opened.add(i);
-          if (i == tabs.length - 1) _poll();
+          if (tabs[i].label == 'الإشعارات') _noticeTick++;
+          if (i >= tabs.length - 2) _poll();
         }),
         destinations: [
           for (final t in tabs)
