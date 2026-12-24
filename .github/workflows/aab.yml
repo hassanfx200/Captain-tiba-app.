@@ -1,0 +1,80 @@
+# يبني ملف AAB الموقّع بمفتاح الإنتاج لرفعه على Google Play. يدوي فقط: Actions ← بناء AAB تطبيق دَرْب شريك (Google Play) ← Run workflow.
+# يحتاج 4 أسرار في المستودع (Settings ← Secrets and variables ← Actions):
+#   ANDROID_KEYSTORE_BASE64 · ANDROID_KEYSTORE_PASSWORD · ANDROID_KEY_ALIAS · ANDROID_KEY_PASSWORD
+# الناتج يُرفق كـ Artifact خاص (يُحذف بعد 7 أيام) ولا يُنشر في Releases ولا يُبنى تلقائيًا مع كل تعديل.
+name: بناء AAB تطبيق دَرْب شريك (Google Play)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: التحقق من وجود أسرار التوقيع
+        env:
+          A: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          B: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          C: ${{ secrets.ANDROID_KEY_ALIAS }}
+          D: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in A B C D; do
+            if [ -z "${!v}" ]; then echo "::error title=أسرار ناقصة::أضف الأسرار الأربعة (ANDROID_KEYSTORE_BASE64 وANDROID_KEYSTORE_PASSWORD وANDROID_KEY_ALIAS وANDROID_KEY_PASSWORD) ثم أعد التشغيل"; exit 1; fi
+          done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: تجهيز مشروع أندرويد
+        run: bash setup.sh
+
+      - name: استهداف Android 16 (API 36) كما تشترط Google Play
+        run: |
+          for f in android/app/build.gradle android/app/build.gradle.kts; do
+            [ -f "$f" ] || continue
+            sed -i -E 's/targetSdk(Version)?\s*=?\s*flutter\.targetSdkVersion/targetSdk = 36/; s/targetSdkVersion\s+flutter\.targetSdkVersion/targetSdkVersion 36/; s/compileSdk(Version)?\s*=?\s*flutter\.compileSdkVersion/compileSdk = 36/; s/compileSdkVersion\s+flutter\.compileSdkVersion/compileSdkVersion 36/' "$f"
+            grep -nE "targetSdk|compileSdk" "$f" || true
+          done
+
+      - name: تثبيت مفتاح الرفع (من الأسرار، لا يُطبع ولا يُحفظ)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KS_B64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storePassword=$KS_PASS"
+            echo "keyPassword=$KEY_PASS"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+          python3 android_overlay/apply_signing.py
+
+      - name: بناء AAB
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - name: تسمية الملف
+        run: |
+          cp build/app/outputs/bundle/release/app-release.aab darb-partner-${{ github.run_number }}.aab
+          ls -l darb-partner-*.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: darb-partner-aab
+          path: darb-partner-*.aab
+          retention-days: 7
+          if-no-files-found: error
