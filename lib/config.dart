@@ -2,7 +2,7 @@
 class AppConfig {
   static const String appName = 'دَرْب';
   static const String tagline = 'شريك الطريق';
-  static const String version = '2.4.0'; // يطابق pubspec.yaml؛ يقارنه التطبيق بأدنى إصدار مسموح من الخادم
+  static const String version = '1.0.0'; // يطابق pubspec.yaml؛ يقارنه التطبيق بأدنى إصدار مسموح من الخادم
   static const String defaultServer = 'https://api.darb-go.com';
   /// العنوان القديم: أي جهاز حافظ له يُنقل تلقائيًا إلى الجديد (النطاق القديم يبقى يعمل للنسخ السابقة)
   static const String legacyServer = 'https://abrajtiba.travora-me.com';
