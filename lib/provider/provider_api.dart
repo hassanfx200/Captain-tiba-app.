@@ -210,13 +210,13 @@ class ProviderApi {
     try {
       j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
-      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}).', network: r.statusCode >= 500);
+      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}) [${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}].', network: r.statusCode >= 500);
     }
     if (r.statusCode == 401) {
       throw ApiError('${j['error'] ?? 'انتهت الجلسة. سجّل الدخول من جديد.'}', unauthorized: true);
     }
     if (j['ok'] != true) {
-      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع.'}');
+      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع. [تشخيص ${r.statusCode} ${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}]'}');
     }
     return j;
   }
@@ -289,5 +289,16 @@ class ProviderApi {
         .map((p) => PPayment(_s(p['voucher']), _n(p['amount']).toDouble(), _s(p['currency']), _s(p['at'])))
         .toList();
     return PStatement(_s(j['from']), _s(j['to']), cur, pay);
+  }
+}
+
+
+/// أول جزء من نص الردّ للتشخيص (يُعرض فقط عند خطأ غير مفهوم)
+String _snip(List<int> b) {
+  try {
+    final t = utf8.decode(b, allowMalformed: true).replaceAll(RegExp(r'\s+'), ' ');
+    return t.length > 110 ? t.substring(0, 110) : t;
+  } catch (_) {
+    return '';
   }
 }

@@ -46,13 +46,13 @@ class Api {
       j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
       // صفحة خطأ من الاستضافة (502 مثلًا) تُعامل كانقطاع مؤقت لا كرفض.
-      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}).', network: r.statusCode >= 500);
+      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}) [${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}].', network: r.statusCode >= 500);
     }
     if (r.statusCode == 401) {
       throw ApiError('${j['error'] ?? 'انتهت الجلسة. سجّل الدخول من جديد.'}', unauthorized: true);
     }
     if (j['ok'] != true) {
-      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع.'}');
+      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع. [تشخيص ${r.statusCode} ${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}]'}');
     }
     return j;
   }
@@ -122,5 +122,16 @@ class Api {
 
   Future<void> pos(int id, double lat, double lng, double? acc) async {
     await _call('POST', '/trips/$id/pos', {'lat': lat, 'lng': lng, if (acc != null) 'acc': acc});
+  }
+}
+
+
+/// أول جزء من نص الردّ للتشخيص (يُعرض فقط عند خطأ غير مفهوم)
+String _snip(List<int> b) {
+  try {
+    final t = utf8.decode(b, allowMalformed: true).replaceAll(RegExp(r'\s+'), ' ');
+    return t.length > 110 ? t.substring(0, 110) : t;
+  } catch (_) {
+    return '';
   }
 }

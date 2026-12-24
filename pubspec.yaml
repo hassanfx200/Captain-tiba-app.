@@ -1,7 +1,7 @@
 name: partner
 description: "دَرْب — شريك الطريق، تطبيق المزوّد وصاحب المركبة والكابتن"
 publish_to: 'none'
-version: 2.3.2+7
+version: 2.3.3+8
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

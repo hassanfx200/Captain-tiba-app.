@@ -54,13 +54,13 @@ class PartnerApi {
     try {
       j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
-      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}).', network: r.statusCode >= 500);
+      throw ApiError('ردّ غير متوقع من الخادم (${r.statusCode}) [${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}].', network: r.statusCode >= 500);
     }
     if (r.statusCode == 401) {
       throw ApiError('${j['error'] ?? 'انتهت الجلسة. سجّل الدخول من جديد.'}', unauthorized: true);
     }
     if (j['ok'] != true) {
-      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع.'}');
+      throw ApiError('${j['error'] ?? 'حدث خطأ غير متوقع. [تشخيص ${r.statusCode} ${r.request?.url.host}${r.request?.url.path} ${_snip(r.bodyBytes)}]'}');
     }
     return j;
   }
@@ -200,4 +200,15 @@ class PartnerApi {
 
   Future<ScopeDriver> setScope(int id, String scope) async =>
       ScopeDriver.fromJson(Map<String, dynamic>.from((await call('POST', '/drivers/$id/scope', body: {'scope': scope}))['driver'] as Map));
+}
+
+
+/// أول جزء من نص الردّ للتشخيص (يُعرض فقط عند خطأ غير مفهوم)
+String _snip(List<int> b) {
+  try {
+    final t = utf8.decode(b, allowMalformed: true).replaceAll(RegExp(r'\s+'), ' ');
+    return t.length > 110 ? t.substring(0, 110) : t;
+  } catch (_) {
+    return '';
+  }
 }
