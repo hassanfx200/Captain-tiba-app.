@@ -48,6 +48,7 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
       _pst = ProviderState(s)..loadAll();
     }
     _poll();
+    PushService.onOpened = _openNotices;
     if (s.isProvider) {
       // الكابتن وصاحب المركبة يبدأ لديهما من شاشة الرحلات؛ المزوّد بلا شاشة رحلات كابتن فيبدأ هنا
       PushService.start(s, (title, body) {
@@ -63,8 +64,21 @@ class _RoleShellState extends State<RoleShell> with WidgetsBindingObserver {
     });
   }
 
+  void _openNotices() {
+    if (!mounted) return;
+    final i = _tabs().indexWhere((t) => t.label == 'الإشعارات');
+    if (i < 0) return;
+    setState(() {
+      _tab = i;
+      _opened.add(i);
+      _noticeTick++;
+    });
+    _poll();
+  }
+
   @override
   void dispose() {
+    if (PushService.onOpened == _openNotices) PushService.onOpened = null;
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     _pst?.dispose();
