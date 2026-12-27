@@ -167,8 +167,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       body: Stack(children: [
         if (_camError != null) _cameraProblem(_camError!) else MobileScanner(
           controller: _ctl,
+          useAppLifecycleState: false, // دورة الحياة نديرها بأنفسنا (_start/_stop أعلاه)
           onDetect: (c) => _onDetect(c),
-          errorBuilder: (ctx, err, child) => _cameraProblem(_explain(err)),
+          errorBuilder: (ctx, err) => _cameraProblem(_explain(err)),
         ),
         if (r == null)
           Center(
